@@ -266,7 +266,7 @@
     </label>
   </div>
   <canvas id="stCv" width="720" height="330"></canvas>
-  <div class="answer" id="stOut"></div>
+  <div class="answer" id="stairOut"></div>
   <div class="note">Built to the IRC residential reference: max riser 7¾ in, min tread 10 in, min width 36 in. Commercial stairs (7 in max rise) differ. Throat under 3½ in means the stringer is cut too thin — go to a longer board or reduce tread depth.</div>
 </section>
 
@@ -580,11 +580,11 @@
   <div class="row">
     <label>Building length (ft)<input type="number" id="shL" value="40" min="0" step="0.5"></label>
     <label>Building width (ft)<input type="number" id="shW" value="30" min="0" step="0.5"></label>
-    <label>Wall height (ft)<input type="number" id="shH" value="9" min="0" step="0.5"></label>
+    <label>Wall height (ft)<input type="number" id="shthH" value="9" min="0" step="0.5"></label>
     <label>Roof pitch for gables (x/12, 0 = no gable)<input type="number" id="shPitch" value="6" min="0" step="0.5"></label>
   </div>
-  <canvas id="shCanvas" width="760" height="280"></canvas>
-  <div class="answer" id="shOut"></div>
+  <canvas id="shthCanvas" width="760" height="280"></canvas>
+  <div class="answer" id="shthOut"></div>
   <div class="note">4×8 sheets, openings not deducted (they come back as waste and blocking). House wrap figured on a 9×100 ft roll at ~850 sq ft of real coverage with laps.</div>
 </section>
 
@@ -1043,7 +1043,7 @@
   <h3 style="margin:14px 0 6px;">Right End Elevation</h3>
   <canvas id="hsEndR" width="760" height="360"></canvas>
   <h3 style="margin:14px 0 6px;">Roof Plan</h3>
-  <canvas id="hsRoof" width="760" height="330"></canvas>
+  <canvas id="hsRoofCv" width="760" height="330"></canvas>
   <div class="row" style="margin-top:14px;">
     <label>Lot length (ft)<input type="number" id="hsLotL" value="120" min="0" step="5"></label>
     <label>Lot width (ft)<input type="number" id="hsLotW" value="80" min="0" step="5"></label>
@@ -1583,7 +1583,7 @@ $('bpGen').addEventListener('click',generatePacket);
 function stairs(){
   const rise=num('stRise'), target=num('stTarget')||7.25, tread=num('stTread'), width=num('stWidth'), spacing=parseFloat($('stSpace').value), mount=$('stMount').value;
   const c=ctx('stCv'); clear(c,720,330);
-  if(!rise||!tread||!width){$('stOut').textContent='Enter rise, tread depth, and width.';return;}
+  if(!rise||!tread||!width){$('stairOut').textContent='Enter rise, tread depth, and width.';return;}
   let risers=Math.max(1,Math.round(rise/target));
   while(rise/risers>7.75) risers++;
   const actual=rise/risers;
@@ -1594,7 +1594,7 @@ function stairs(){
   const stringers=Math.ceil(width/spacing)+1;
   const throat=11.25-(actual*tread)/Math.sqrt(actual*actual+tread*tread);
   const angle=Math.atan(actual/tread)*180/Math.PI;
-  $('stOut').innerHTML=
+  $('stairOut').innerHTML=
    `<b>${risers} risers</b> at <span class="alt"><b>${actual.toFixed(2)} in</b></span> each · <b>${treads} treads</b> at ${tread} in · total run <span class="alt"><b>${run.toFixed(1)} in (${(run/12).toFixed(2)} ft)</b></span><br>`+
    `Stringers: <span class="alt"><b>${stringers} cut from 2×12 × ${stockFt} ft</b></span> · slope <span class="alt"><b>${angle.toFixed(1)}°</b></span> · throat left under the cuts: <span class="alt"><b>${throat.toFixed(1)} in</b></span>${throat<3.5?' — <b style="color:#e86a5e;">TOO THIN, under 3½ in. Use a longer board or shallower tread.</b>':''}<br>`+
    `Tread boards: ${treads} treads × ${width} in wide.`;
@@ -1754,12 +1754,12 @@ function rafter(){
 ['raW','raL','raPitch','raOH','raSpace'].forEach(id=>$(id).addEventListener('input',rafter)); rafter();
 
 function sheathing(){
-  const L=num('shL'),W=num('shW'),H=num('shH'),pitch=num('shPitch');
-  const c=ctx('shCanvas'); clear(c,760,280);
-  if(!L||!W||!H){$('shOut').textContent='Enter the building size.';return;}
+  const L=num('shL'),W=num('shW'),H=num('shthH'),pitch=num('shPitch');
+  const c=ctx('shthCanvas'); clear(c,760,280);
+  if(!L||!W||!H){$('shthOut').textContent='Enter the building size.';return;}
   const P=2*(L+W), rise=(W/2)*(pitch/12), gable=pitch? W*rise : 0, area=P*H+gable;
   const sheets=Math.ceil(area*1.08/32), wrap=Math.max(1,Math.ceil(area/850));
-  $('shOut').innerHTML=`Wall area <b>${area.toFixed(0)} sq ft</b> (gable adds ${gable.toFixed(0)})<br>`+
+  $('shthOut').innerHTML=`Wall area <b>${area.toFixed(0)} sq ft</b> (gable adds ${gable.toFixed(0)})<br>`+
    `• Sheathing: <span class="alt"><b>${sheets} sheets</b></span> of 4×8<br>`+
    `• House wrap: <span class="alt"><b>${wrap} rolls</b></span> (9×100 ft) · Sheathing nails: about <span class="alt"><b>${Math.round(sheets*0.9)} lb</b></span> of 8d`;
   const s=Math.min(620/L,170/H), w=L*s, h=H*s, x=(760-w)/2, y=210-h;
@@ -1770,7 +1770,7 @@ function sheathing(){
   c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
   c.fillText(L+' ft × '+H+' ft wall · sheet seams every 4 ft', 380, 248);
 }
-['shL','shW','shH','shPitch'].forEach(id=>$(id).addEventListener('input',sheathing)); sheathing();
+['shL','shW','shthH','shPitch'].forEach(id=>$(id).addEventListener('input',sheathing)); sheathing();
 
 function siding(){
   const L=num('sdL'),W=num('sdW'),H=num('sdH'),pitch=num('sdPitch'),win=num('sdWin'),door=num('sdDoor'),type=$('sdType').value,exp=num('sdExp')||5;
@@ -1967,7 +1967,7 @@ function house(){
   c.fillStyle='rgba(76,175,125,.3)'; c.strokeStyle='#4caf7d'; c.lineWidth=2;
   c.fillRect(xF+wF/2-20, 300-84, 40, 84); c.strokeRect(xF+wF/2-20, 300-84, 40, 84);
   /* ROOF PLAN */
-  c=ctx('hsRoof'); clear(c,760,330);
+  c=ctx('hsRoofCv'); clear(c,760,330);
   s=Math.min(620/d.L,220/d.W); w=d.L*s; h=d.W*s; x=(760-w)/2; y=40;
   c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
   c.lineWidth=2;
@@ -2453,6 +2453,44 @@ function shortCheck(){
 }
 ['scNeed','scHave','scUnit'].forEach(id=>$(id).addEventListener('input',shortCheck)); shortCheck();
 renderBasket();
+</script>
+<script>
+/* ============ Per-tool quote check ============ */
+window.__pairs=function(text){
+  const re=/([\d,]+(?:\.\d+)?)\s*(cu yd|cu ft|sq ft|lin ft|bundles|rolls|sheets|bags|blocks|boards|posts|panels|studs|gallons|gal|tons|loads|pieces|pcs|lb|squares)\b/gi;
+  const best={}; let m;
+  while((m=re.exec(text))){ const v=parseFloat(m[1].replace(/,/g,'')), u=m[2].toLowerCase(); if(isFinite(v)&&(!best[u]||v>best[u])) best[u]=v; }
+  return Object.keys(best).map(u=>({qty:best[u],unit:u}));
+};
+document.querySelectorAll('.tool').forEach(sec=>{
+  const trade=sec.closest('.trade'); if(!trade) return;
+  if(['trade-qc','trade-basket','trade-blueprint','trade-bid'].indexOf(trade.id)>=0) return;
+  const ans=sec.querySelector('.answer'); if(!ans) return;
+  const btn=document.createElement('button'); btn.textContent='🧾 Check a contractor\u2019s number';
+  btn.style.cssText='margin-top:10px; margin-left:8px; background:transparent; color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:8px 13px; font-size:13.5px; font-weight:700; cursor:pointer;';
+  const panel=document.createElement('div'); panel.style.display='none'; panel.style.marginTop='10px';
+  panel.innerHTML='<div class="row"><label>Quoted for<select class="pqcSel"></select></label><label>Contractor\u2019s quantity<input type="number" class="pqcQty" min="0" step="any" placeholder="what he quoted"></label></div><div class="pqcVerdict" style="font-size:15.5px; margin-top:6px;"></div>';
+  sec.appendChild(btn); sec.appendChild(panel);
+  const sel=panel.querySelector('.pqcSel'), qtyIn=panel.querySelector('.pqcQty'), verd=panel.querySelector('.pqcVerdict');
+  function judge(){
+    const parts=sel.value.split('|'), e=parseFloat(parts[0]), unit=parts[1]||'', q=parseFloat(qtyIn.value);
+    if(!e||!(q>0)){ verd.innerHTML=''; return; }
+    const bulk=['cu yd','cu ft','tons','loads','gal','gallons','lb'].indexOf(unit)>=0, sheet=['sheets','rolls'].indexOf(unit)>=0;
+    const cat=bulk?0.15:sheet?0.12:0.10, top=e*(1+cat);
+    let s,c;
+    if(q<e*0.85){ s='UNDER THE MATH'; c='#e8a33d'; }
+    else if(q<=top){ s='IN RANGE'; c='#7bc47f'; }
+    else if(q<=top*1.15){ s='A LITTLE HIGH'; c='#e8a33d'; }
+    else { s='WELL ABOVE RANGE'; c='#e46a5a'; }
+    verd.innerHTML='<b style="color:'+c+'">'+s+'</b> — he quoted <b>'+q+' '+unit+'</b>; our math says <b>'+e+' '+unit+'</b> with waste figured in (fair top \u2248 '+(Math.round(top*10)/10)+').';
+  }
+  btn.addEventListener('click',()=>{
+    const pairs=window.__pairs(ans.innerText||'');
+    sel.innerHTML=pairs.length?pairs.map(p=>'<option value="'+p.qty+'|'+p.unit+'">'+p.qty+' '+p.unit+' (our math)</option>').join(''):'<option value="">Run the tool first</option>';
+    panel.style.display=panel.style.display==='none'?'block':'none'; judge();
+  });
+  qtyIn.addEventListener('input',judge); sel.addEventListener('change',judge);
+});
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 </body>
