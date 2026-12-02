@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#14161a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Mastermind — One app for every trade</title>
 <style>
   :root{ --bg:#14161a; --card:#1e2126; --ink:#f2f0eb; --muted:#a8a49a; --accent:#e8a33d; --accent2:#4caf7d; --line:#33373f; }
@@ -53,7 +53,7 @@
 </head>
 <body>
 <header>
-  <h1>JOBSITE <span>MATH</span></h1>
+  <h1>MY <span>MASTERMIND</span></h1>
   <div class="tag">One app for every trade. Pick your trade — see the job, not just the number. Free, no signup, works offline once loaded — save it to your home screen for the dead zones.</div>
 </header>
 
@@ -67,6 +67,8 @@
   <button data-t="kitchenbath">🛁 Kitchen &amp; Bath</button>
   <button data-t="barn">🏚️ Pole Barn</button>
   <button data-t="blueprint">🗺️ Blueprint Studio</button>
+<button data-t="roofshell">🏠 Roof &amp; Shell</button>
+<button data-t="site">🚜 Site &amp; Deck</button>
 <button data-t="quotecheck">✅ Quote Check</button>
 <button data-t="basket" id="bkNav">🧺 Project Basket</button>
 </nav>
@@ -241,6 +243,24 @@
   </div>
   <canvas id="bCanvas" width="760" height="180"></canvas>
   <div class="answer" id="bOut"></div>
+</section>
+
+<section class="tool">
+  <h2>Floor Framing — Joists &amp; Subfloor</h2>
+  <p class="sub">Joist count with a span check, rim board, center beam if the span needs one, and subfloor sheets.</p>
+  <div class="row">
+    <label>Floor length (ft)<input type="number" id="flL" value="40" min="0" step="0.5"></label>
+    <label>Floor width — joists span this way (ft)<input type="number" id="flW" value="28" min="0" step="0.5"></label>
+    <label>Joist size
+      <select id="flSize"><option value="8">2×8</option><option value="10" selected>2×10</option><option value="12">2×12</option></select>
+    </label>
+    <label>Spacing
+      <select id="flSpace"><option value="16">16 in o.c.</option><option value="12">12 in o.c.</option><option value="24">24 in o.c.</option></select>
+    </label>
+  </div>
+  <canvas id="flCanvas" width="760" height="300"></canvas>
+  <div class="answer" id="flOut"></div>
+  <div class="note">Span limits are planning figures for #2 SPF at 40 psf live load (2×8 ≈ 11.5 ft, 2×10 ≈ 14 ft, 2×12 ≈ 16.5 ft at 16 in o.c.) — your span tables and local code rule. When the span is too long, a center beam splits it and the joists double up.</div>
 </section>
 </div>
 
@@ -463,6 +483,132 @@
 
 
 <!-- ============ QUOTE CHECK ============ -->
+
+<!-- ============ ROOF & SHELL ============ -->
+<div class="trade" id="trade-roofshell">
+<section class="tool">
+  <h2>Roofing — Shingles</h2>
+  <p class="sub">Squares, bundles, underlayment, ice &amp; water, ridge cap and drip edge — roof drawn to pitch.</p>
+  <div class="row">
+    <label>Building length (ft)<input type="number" id="rfL" value="40" min="0" step="0.5"></label>
+    <label>Building width (ft)<input type="number" id="rfW" value="30" min="0" step="0.5"></label>
+    <label>Roof pitch (x/12)<input type="number" id="rfPitch" value="6" min="0" step="0.5"></label>
+    <label>Eave overhang (in)<input type="number" id="rfOH" value="12" min="0" step="1"></label>
+    <label>Waste
+      <select id="rfWaste"><option value="1.10">10% — simple roof</option><option value="1.15">15% — cut-up roof</option></select>
+    </label>
+  </div>
+  <canvas id="rfCanvas" width="760" height="300"></canvas>
+  <div class="answer" id="rfOut"></div>
+  <div class="note">Gable roof figured. 3 bundles per square. Synthetic underlayment at ~1,000 sq ft a roll (felt runs ~400 — check your roll). Ice &amp; water shield on the eaves, 3 ft up the slope.</div>
+</section>
+
+<section class="tool">
+  <h2>Rafter &amp; Roof Framing</h2>
+  <p class="sub">Common rafter length with the tail, rafter count, ridge board and ceiling joists — triangle drawn true.</p>
+  <div class="row">
+    <label>Building width / span (ft)<input type="number" id="raW" value="28" min="0" step="0.5"></label>
+    <label>Building length (ft)<input type="number" id="raL" value="40" min="0" step="0.5"></label>
+    <label>Roof pitch (x/12)<input type="number" id="raPitch" value="6" min="0" step="0.5"></label>
+    <label>Overhang / tail (in)<input type="number" id="raOH" value="12" min="0" step="1"></label>
+    <label>Spacing
+      <select id="raSpace"><option value="16">16 in o.c.</option><option value="24">24 in o.c.</option></select>
+    </label>
+  </div>
+  <canvas id="raCanvas" width="760" height="320"></canvas>
+  <div class="answer" id="raOut"></div>
+  <div class="note">Rafter length is the line length — plumb cut to tail. Subtract half the ridge thickness (¾ in of run) at layout. Birdsmouth and seat cuts come off this number; stock is rounded up to the next even 2 ft.</div>
+</section>
+
+<section class="tool">
+  <h2>Wall Sheathing &amp; House Wrap</h2>
+  <p class="sub">Sheets for the outside walls, gables included, plus wrap rolls.</p>
+  <div class="row">
+    <label>Building length (ft)<input type="number" id="shL" value="40" min="0" step="0.5"></label>
+    <label>Building width (ft)<input type="number" id="shW" value="30" min="0" step="0.5"></label>
+    <label>Wall height (ft)<input type="number" id="shH" value="9" min="0" step="0.5"></label>
+    <label>Roof pitch for gables (x/12, 0 = no gable)<input type="number" id="shPitch" value="6" min="0" step="0.5"></label>
+  </div>
+  <canvas id="shCanvas" width="760" height="280"></canvas>
+  <div class="answer" id="shOut"></div>
+  <div class="note">4×8 sheets, openings not deducted (they come back as waste and blocking). House wrap figured on a 9×100 ft roll at ~850 sq ft of real coverage with laps.</div>
+</section>
+
+<section class="tool">
+  <h2>Siding &amp; Soffit</h2>
+  <p class="sub">Squares of siding with the openings taken out, plus soffit, fascia and J-channel.</p>
+  <div class="row">
+    <label>Building length (ft)<input type="number" id="sdL" value="40" min="0" step="0.5"></label>
+    <label>Building width (ft)<input type="number" id="sdW" value="30" min="0" step="0.5"></label>
+    <label>Wall height (ft)<input type="number" id="sdH" value="9" min="0" step="0.5"></label>
+    <label>Roof pitch for gables (x/12)<input type="number" id="sdPitch" value="6" min="0" step="0.5"></label>
+    <label>Windows<input type="number" id="sdWin" value="12" min="0" step="1"></label>
+    <label>Exterior doors<input type="number" id="sdDoor" value="2" min="0" step="1"></label>
+    <label>Siding type
+      <select id="sdType"><option value="vinyl">Vinyl (sold by the square)</option><option value="fiber">Fiber cement lap (6 in board, 5 in exposure)</option><option value="wood">Wood lap (enter exposure below)</option></select>
+    </label>
+    <label>Exposure for lap siding (in)<input type="number" id="sdExp" value="5" min="0" step="0.25"></label>
+  </div>
+  <canvas id="sdCanvas" width="760" height="280"></canvas>
+  <div class="answer" id="sdOut"></div>
+  <div class="note">Windows figured at 15 sq ft, doors at 21. Vinyl: a box holds about 2 squares — confirm on the carton. Soffit figured on a 12 in eave; fascia covers eaves and rakes.</div>
+</section>
+
+<section class="tool">
+  <h2>Insulation — Walls &amp; Attic</h2>
+  <p class="sub">Batts for the walls, blown-in for the attic, openings taken out.</p>
+  <div class="row">
+    <label>Building length (ft)<input type="number" id="inL" value="40" min="0" step="0.5"></label>
+    <label>Building width (ft)<input type="number" id="inW" value="30" min="0" step="0.5"></label>
+    <label>Wall height (ft)<input type="number" id="inH" value="9" min="0" step="0.5"></label>
+    <label>Windows<input type="number" id="inWin" value="12" min="0" step="1"></label>
+    <label>Exterior doors<input type="number" id="inDoor" value="2" min="0" step="1"></label>
+    <label>Attic target
+      <select id="inR"><option value="30">R-30</option><option value="38" selected>R-38</option><option value="49">R-49</option></select>
+    </label>
+  </div>
+  <canvas id="inCanvas" width="760" height="260"></canvas>
+  <div class="answer" id="inOut"></div>
+  <div class="note">Wall batts figured on 15 in rolls covering ~40 sq ft each. Blown-in bags figured for cellulose (≈1 bag per 38 sq ft at R-38, scaled by R) — always confirm against the bag chart for your material and machine.</div>
+</section>
+</div>
+
+<!-- ============ SITE & DECK ============ -->
+<div class="trade" id="trade-site">
+<section class="tool">
+  <h2>Excavation &amp; Earthwork</h2>
+  <p class="sub">Dig volume, swelled loose yards, and truck loads — dirt grows when you dig it.</p>
+  <div class="row">
+    <label>Dig length (ft)<input type="number" id="exL" value="44" min="0" step="0.5"></label>
+    <label>Dig width (ft)<input type="number" id="exW" value="32" min="0" step="0.5"></label>
+    <label>Dig depth (ft)<input type="number" id="exD" value="1" min="0" step="0.25"></label>
+    <label>Soil type
+      <select id="exSoil"><option value="1.12">Sand / gravel (swells ~12%)</option><option value="1.25" selected>Common soil (swells ~25%)</option><option value="1.35">Clay (swells ~35%)</option></select>
+    </label>
+    <label>Truck size (cu yd)<input type="number" id="exTruck" value="12" min="0" step="1"></label>
+  </div>
+  <canvas id="exCanvas" width="760" height="260"></canvas>
+  <div class="answer" id="exOut"></div>
+  <div class="note">Bank yards are what's in the ground; loose yards are what's on the truck — the difference is swell. Loads rounded up; a heaped truck carries a bit more, a struck load a bit less.</div>
+</section>
+
+<section class="tool">
+  <h2>Deck Builder</h2>
+  <p class="sub">Decking boards drawn row by row, joists, beams, posts, footing concrete and railing.</p>
+  <div class="row">
+    <label>Length along the house (ft)<input type="number" id="dkL" value="16" min="0" step="0.5"></label>
+    <label>Width out from house (ft)<input type="number" id="dkW" value="12" min="0" step="0.5"></label>
+    <label>Deck height above ground (ft)<input type="number" id="dkH" value="3" min="0" step="0.5"></label>
+    <label>Joist spacing
+      <select id="dkSpace"><option value="16">16 in o.c.</option><option value="12">12 in o.c. (diagonal / composite)</option><option value="24">24 in o.c.</option></select>
+    </label>
+  </div>
+  <canvas id="dkCanvas" width="760" height="330"></canvas>
+  <div class="answer" id="dkOut"></div>
+  <div class="note">5/4 decking at 5.5 in wide with a ⅛ in gap. Footings figured as 12 in holes, 36 in deep (frost) — check your local frost line. Railing figured when the deck is over 30 in high, on the three open sides. Joist span over ~10 ft wants a second beam — posts and beams here are figured with two beam lines.</div>
+</section>
+</div>
+
 <div class="trade" id="trade-quotecheck">
 <section class="tool">
   <h2>Quote Check — for Homeowners</h2>
@@ -475,6 +621,10 @@
         <option value="paint">Paint — gallons for a room</option>
         <option value="flooring">Flooring — sq ft</option>
         <option value="fence">Fence — posts</option>
+        <option value="roofing">Roofing — squares of shingles</option>
+        <option value="siding">Siding — squares</option>
+        <option value="insulation">Insulation — sq ft of wall</option>
+        <option value="deck">Deck — decking boards</option>
       </select>
     </label>
   </div>
@@ -483,6 +633,7 @@
     <label>Width (ft)<input type="number" id="qcW" value="12" min="0" step="any"></label>
     <label id="qcHWrap" style="display:none;">Wall height (ft)<input type="number" id="qcH" value="8" min="0" step="any"></label>
     <label id="qcTWrap">Slab thickness (in)<input type="number" id="qcT" value="4" min="0" step="any"></label>
+    <label id="qcPitchWrap" style="display:none;">Roof pitch (x/12)<input type="number" id="qcPitch" value="6" min="0" step="any"></label>
   </div>
   <div class="row" id="qcDims2" style="display:none;">
     <label>Doors in the room<input type="number" id="qcDoors" value="1" min="0" step="1"></label>
@@ -567,6 +718,42 @@
   <div class="note">Materials are a planning list: posts set 4 ft deep, girts every 2 ft, purlins every 2 ft up the slope, metal in 3-ft coverage, screws at roughly 1.05 per sq ft of metal all-in (field + stitch + trim). Trusses are listed as an order count — engineered trusses are bought, not site-built. Door/window openings are not deducted from siding; real-world lists come out close because openings become trim and flashing.</div>
   <button onclick="window.print()" style="margin-top:14px; background:var(--accent); color:#17181c; border:none; border-radius:10px; padding:14px 22px; font-size:16px; font-weight:700; cursor:pointer;">🖨️ Print this blueprint</button>
 </section>
+
+<section class="tool">
+  <h2>Blueprint Studio — House</h2>
+  <p class="sub">Design a whole house: floor plan, all four elevations, roof plan, and a whole-house materials rollup — foundation to finishes. Planning blueprint: houses need a permit review and often an engineer's stamp on top of this; the numbers here are the takeoff, not the permit set.</p>
+  <div class="row">
+    <label>Length (ft)<input type="number" id="hsL" value="40" min="0" step="2"></label>
+    <label>Width (ft)<input type="number" id="hsW" value="28" min="0" step="2"></label>
+    <label>Stories
+      <select id="hsStories"><option value="1">1 story</option><option value="2">2 stories</option></select>
+    </label>
+    <label>Ceiling height per story (ft)<input type="number" id="hsCeil" value="9" min="0" step="1"></label>
+    <label>Roof pitch (x/12)<input type="number" id="hsPitch" value="6" min="0" step="1"></label>
+    <label>Roof style
+      <select id="hsRoof"><option value="gable">Gable</option><option value="hip">Hip</option></select>
+    </label>
+    <label>Windows (whole house)<input type="number" id="hsWin" value="12" min="0" step="1"></label>
+    <label>Exterior doors<input type="number" id="hsDoor" value="2" min="0" step="1"></label>
+  </div>
+  <h3 style="margin:14px 0 6px;">Floor Plan (top view — schematic room layout)</h3>
+  <canvas id="hsPlan" width="760" height="430"></canvas>
+  <h3 style="margin:14px 0 6px;">Front Elevation</h3>
+  <canvas id="hsFront" width="760" height="360"></canvas>
+  <h3 style="margin:14px 0 6px;">Back Elevation</h3>
+  <canvas id="hsBack" width="760" height="360"></canvas>
+  <h3 style="margin:14px 0 6px;">Left End Elevation</h3>
+  <canvas id="hsEndL" width="760" height="360"></canvas>
+  <h3 style="margin:14px 0 6px;">Right End Elevation</h3>
+  <canvas id="hsEndR" width="760" height="360"></canvas>
+  <h3 style="margin:14px 0 6px;">Roof Plan</h3>
+  <canvas id="hsRoof" width="760" height="330"></canvas>
+  <div class="answer" id="hsOut"></div>
+  <button id="hsGen" style="margin-top:16px; background:var(--accent2); color:#10130f; border:none; border-radius:10px; padding:16px 24px; font-size:17px; font-weight:800; cursor:pointer; width:100%;">📋 GENERATE HOUSE BLUEPRINT PACKET</button>
+  <div id="hsPacket" style="display:none; margin-top:18px; background:#f5f2ea; color:#191b1f; border-radius:12px; padding:22px;"></div>
+  <div class="note">Rollup assumptions: slab-on-grade with a perimeter footing, studs at 16 in o.c., interior partitions estimated from the footprint, openings at 15 sq ft a window and 21 a door. Every line is a planning takeoff — the individual tools in this app refine each one.</div>
+</section>
+
 </div>
 
 <footer>Built for the guy on the job at 7 AM with gloves on. <b>My Mastermind</b> — a Mark Richard Sessions project.</footer>
@@ -1112,7 +1299,11 @@ const QC={
  drywall:{unit:'sheets',cat:1.12,ask:(q,e)=>`Did you subtract the doors and windows? I got ${e} sheets with waste.`},
  paint:{unit:'gallons',cat:1.15,ask:(q,e)=>`Is this 2 coats over primer? I got about ${e} gallons for the coats.`},
  flooring:{unit:'sq ft',cat:1.12,ask:(q,e)=>`Is the waste figured at the standard rate for the lay pattern? I got ${e} sq ft with waste.`},
- fence:{unit:'posts',cat:1.10,ask:(q,e)=>`How did the post count come out? I got ${e} posts at the spacing on the quote.`}
+ fence:{unit:'posts',cat:1.10,ask:(q,e)=>`How did the post count come out? I got ${e} posts at the spacing on the quote.`},
+ roofing:{unit:'squares',cat:1.15,ask:(q,e)=>`Does that square count include waste, starter and ridge cap? I got about ${e} squares for this roof.`},
+ siding:{unit:'squares',cat:1.15,ask:(q,e)=>`Did you deduct the doors and windows? I got about ${e} squares of siding.`},
+ insulation:{unit:'sq ft',cat:1.12,ask:(q,e)=>`What R-value is that figured at? I got ${e} sq ft of wall to cover.`},
+ deck:{unit:'boards',cat:1.12,ask:(q,e)=>`How did the board count come out? I got ${e} boards across that width with waste.`}
 };
 function qcSetup(){
   const t=$('qcType').value;
@@ -1127,6 +1318,8 @@ function qcSetup(){
   $('qcLayWrap').style.display=t==='flooring'?'':'none';
   $('qcSpaceWrap').style.display=t==='fence'?'':'none';
   $('qcW').parentElement.style.display=t==='fence'?'none':'';
+  $('qcPitchWrap').style.display=t==='roofing'?'':'none';
+  if(t==='siding'||t==='insulation'){ $('qcHWrap').style.display=''; $('qcDims2').style.display=''; $('qcDoors').parentElement.style.display=''; $('qcWindows').parentElement.style.display=''; }
   qcRun();
 }
 function qcRun(){
@@ -1137,8 +1330,12 @@ function qcRun(){
   if(t==='paint'){ const net=2*(L+W)*num('qcH')-num('qcDoors')*21-num('qcWindows')*15; exact=net/350*num('qcCoats'); expected=exact; }
   if(t==='flooring'){ const diag=$('qcLay').value==='diag'; exact=L*W; expected=exact*(diag?1.15:1.10); const boxes=Math.ceil(expected/Math.max(1,num('qcBox'))); extra=` That's <b>${boxes} boxes</b> at ${num('qcBox')} sq ft a box.`; QC.flooring.cat=diag?1.15:1.12; }
   if(t==='fence'){ exact=Math.ceil(L/parseFloat($('qcSpace').value))+1; expected=exact; extra=` Post concrete at 2 bags a post would be <b>${expected*2} bags</b>.`; }
+  if(t==='roofing'){ const sf=Math.sqrt(1+Math.pow(num('qcPitch')/12,2)); exact=L*W*sf/100; expected=exact*1.10; }
+  if(t==='siding'){ const net=2*(L+W)*num('qcH')-num('qcDoors')*21-num('qcWindows')*15; exact=net/100; expected=exact*1.10; }
+  if(t==='insulation'){ const net=2*(L+W)*num('qcH')-num('qcDoors')*21-num('qcWindows')*15; exact=net; expected=exact; }
+  if(t==='deck'){ exact=Math.ceil((W*12)/5.625); expected=Math.ceil(exact*1.05); extra=` Boards laid across the ${W} ft width, each ${L} ft long.`; }
   const low=expected*0.95, high=expected*QC[t].cat;
-  const f=n=> t==='drywall'||t==='fence' ? Math.round(n).toLocaleString() : (Math.round(n*100)/100).toLocaleString();
+  const f=n=> t==='drywall'||t==='fence'||t==='deck' ? Math.round(n).toLocaleString() : (Math.round(n*100)/100).toLocaleString();
   let status, color, msg;
   if(qty<=0||!exact){ $('qcOut').textContent='Enter the measurements and the contractor quantity.'; $('qcBars').innerHTML=''; $('qcAsk').style.display='none'; return; }
   if(qty<high && qty>=low*0.9){ status='IN RANGE'; color='#4caf7d'; msg='In range. This matches the math with normal waste.'; }
@@ -1152,7 +1349,7 @@ function qcRun(){
   $('qcAskText').textContent='\u201C'+QC[t].ask(f(qty),f(expected))+'\u201D';
   $('qcAsk').style.display = status==='IN RANGE' ? 'none' : 'block';
 }
-['qcType','qcL','qcW','qcH','qcT','qcDoors','qcWindows','qcCoats','qcBox','qcLay','qcSpace','qcQty'].forEach(id=>$(id).addEventListener('input',qcSetup));
+['qcType','qcL','qcW','qcH','qcT','qcPitch','qcDoors','qcWindows','qcCoats','qcBox','qcLay','qcSpace','qcQty'].forEach(id=>$(id).addEventListener('input',qcSetup));
 $('qcCopy').addEventListener('click',()=>{ const txt=$('qcAskText').textContent.replace(/[\u201C\u201D]/g,''); if(navigator.clipboard) navigator.clipboard.writeText(txt); $('qcCopy').textContent='✅ Copied'; setTimeout(()=>$('qcCopy').textContent='📋 Copy the question',1600); });
 qcSetup();
 
@@ -1171,6 +1368,312 @@ document.querySelectorAll('.tool').forEach(sec=>{
   ans.after(btn);
 });
 </script>
+<script>
+/* ===== v10: ROOF & SHELL, SITE & DECK, FLOOR FRAMING ===== */
+function roofing(){
+  const L=num('rfL'),W=num('rfW'),pitch=num('rfPitch'),oh=num('rfOH')/12,waste=parseFloat($('rfWaste').value);
+  const c=ctx('rfCanvas'); clear(c,760,300);
+  if(!L||!W){$('rfOut').textContent='Enter the building size.';return;}
+  const sf=Math.sqrt(1+(pitch/12)*(pitch/12));
+  const slopeLen=(W/2+oh)*sf, area=(L+2*oh)*slopeLen*2, squares=area/100, buySq=squares*waste;
+  const bundles=Math.ceil(buySq*3), under=Math.max(1,Math.ceil(area/1000));
+  const iw=Math.max(1,Math.ceil((2*(L+2*oh)*3)/180)), ridgeB=Math.max(1,Math.ceil(L/35));
+  const dripLF=2*(L+2*oh)+4*slopeLen, dripPcs=Math.ceil(dripLF/10), nails=Math.round(buySq*2.5);
+  $('rfOut').innerHTML=`Roof area <b>${area.toFixed(0)} sq ft</b> = ${squares.toFixed(1)} squares · with waste, buy <span class="alt"><b>${buySq.toFixed(1)} squares</b></span><br>`+
+   `• Shingles: <span class="alt"><b>${bundles} bundles</b></span> (3 per square)<br>`+
+   `• Underlayment: <span class="alt"><b>${under} rolls</b></span> synthetic · Ice &amp; water shield: <span class="alt"><b>${iw} rolls</b></span> (eaves)<br>`+
+   `• Ridge cap: <span class="alt"><b>${ridgeB} bundles</b></span> for ${L} ft of ridge · Drip edge: <span class="alt"><b>${dripPcs} pieces</b></span> (${dripLF.toFixed(0)} lin ft)<br>`+
+   `• Roofing nails: about <span class="alt"><b>${nails} lb</b></span> · Slope length (eave to ridge): <b>${slopeLen.toFixed(1)} ft</b>`;
+  const bx=110,by=240,bw=420,bh=Math.min(170,(pitch/12)*420*0.8);
+  c.strokeStyle='#e8a33d'; c.lineWidth=3;
+  c.beginPath(); c.moveTo(bx,by); c.lineTo(bx+bw/2,by-bh); c.lineTo(bx+bw,by); c.stroke();
+  c.strokeStyle='#a8a49a'; c.lineWidth=2; c.beginPath(); c.moveTo(40,by); c.lineTo(720,by); c.stroke();
+  c.setLineDash([5,5]); c.strokeStyle='#4caf7d'; c.beginPath(); c.moveTo(bx+bw/2,by-bh); c.lineTo(bx+bw/2,by); c.stroke(); c.setLineDash([]);
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText(pitch+'/12 pitch · slope '+slopeLen.toFixed(1)+' ft', 380, 282);
+  c.fillText('ridge', bx+bw/2, by-bh-12);
+}
+['rfL','rfW','rfPitch','rfOH','rfWaste'].forEach(id=>$(id).addEventListener('input',roofing)); roofing();
+
+function rafter(){
+  const W=num('raW'),L=num('raL'),pitch=num('raPitch'),oh=num('raOH')/12,sp=parseFloat($('raSpace').value);
+  const c=ctx('raCanvas'); clear(c,760,320);
+  if(!W||!L){$('raOut').textContent='Enter the building size.';return;}
+  const sf=Math.sqrt(1+(pitch/12)*(pitch/12)), run=W/2, rise=run*(pitch/12);
+  const len=(run+oh)*sf, stock=Math.ceil(len/2)*2;
+  const pairs=Math.ceil(L/(sp/12))+1, rafters=pairs*2;
+  const joistStock=Math.ceil(W/2)*2;
+  $('raOut').innerHTML=`Rafter line length <b>${len.toFixed(2)} ft</b> (${(len*12).toFixed(1)} in) — buy <span class="alt"><b>${stock} ft stock</b></span><br>`+
+   `• Rafters: <span class="alt"><b>${rafters}</b></span> (${pairs} pairs at ${sp} in o.c.) · Ridge board: <span class="alt"><b>${L} lin ft</b></span><br>`+
+   `• Ceiling joists: <span class="alt"><b>${pairs}</b></span> at ${joistStock} ft · Collar ties: <span class="alt"><b>${pairs}</b></span><br>`+
+   `• Rise: <b>${rise.toFixed(2)} ft</b> over a ${run} ft run — ridge height above the wall plate is the rise`;
+  const bx=90,by=260,sc=Math.min(560/(W/2+oh+2),200/(rise+1));
+  const rw=(run+oh)*sc, rh=rise*sc, runPx=run*sc;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3;
+  c.beginPath(); c.moveTo(bx,by); c.lineTo(bx+rw,by-rh); c.stroke();
+  c.strokeStyle='#a8a49a'; c.lineWidth=2;
+  c.beginPath(); c.moveTo(bx,by); c.lineTo(bx+rw,by); c.stroke();
+  c.setLineDash([5,5]); c.beginPath(); c.moveTo(bx+runPx,by-rh); c.lineTo(bx+runPx,by); c.stroke(); c.setLineDash([]);
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('run '+run+' ft', bx+runPx/2, by+24);
+  c.fillText('rise '+rise.toFixed(1)+' ft', bx+runPx+44, by-rh/2);
+  c.save(); c.translate(bx+rw/2-10,by-rh/2-14); c.rotate(-Math.atan2(rh,rw)); c.fillText('rafter '+len.toFixed(1)+' ft',0,0); c.restore();
+}
+['raW','raL','raPitch','raOH','raSpace'].forEach(id=>$(id).addEventListener('input',rafter)); rafter();
+
+function sheathing(){
+  const L=num('shL'),W=num('shW'),H=num('shH'),pitch=num('shPitch');
+  const c=ctx('shCanvas'); clear(c,760,280);
+  if(!L||!W||!H){$('shOut').textContent='Enter the building size.';return;}
+  const P=2*(L+W), rise=(W/2)*(pitch/12), gable=pitch? W*rise : 0, area=P*H+gable;
+  const sheets=Math.ceil(area/32), wrap=Math.max(1,Math.ceil(area/850));
+  $('shOut').innerHTML=`Wall area <b>${area.toFixed(0)} sq ft</b> (gable adds ${gable.toFixed(0)})<br>`+
+   `• Sheathing: <span class="alt"><b>${sheets} sheets</b></span> of 4×8<br>`+
+   `• House wrap: <span class="alt"><b>${wrap} rolls</b></span> (9×100 ft) · Sheathing nails: about <span class="alt"><b>${Math.round(sheets*0.9)} lb</b></span> of 8d`;
+  const s=Math.min(620/L,170/H), w=L*s, h=H*s, x=(760-w)/2, y=210-h;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.strokeStyle='rgba(232,163,61,.35)'; c.lineWidth=1;
+  for(let px=x+4*s; px<x+w-2; px+=4*s){ c.beginPath(); c.moveTo(px,y); c.lineTo(px,y+h); c.stroke(); }
+  if(pitch){ const gr=rise*s; c.strokeStyle='#e8a33d'; c.lineWidth=3; c.beginPath(); c.moveTo(x, y); c.lineTo(x+w/2, y-gr); c.lineTo(x+w, y); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText(L+' ft × '+H+' ft wall · sheet seams every 4 ft', 380, 248);
+}
+['shL','shW','shH','shPitch'].forEach(id=>$(id).addEventListener('input',sheathing)); sheathing();
+
+function siding(){
+  const L=num('sdL'),W=num('sdW'),H=num('sdH'),pitch=num('sdPitch'),win=num('sdWin'),door=num('sdDoor'),type=$('sdType').value,exp=num('sdExp')||5;
+  const c=ctx('sdCanvas'); clear(c,760,280);
+  if(!L||!W||!H){$('sdOut').textContent='Enter the building size.';return;}
+  const P=2*(L+W), rise=(W/2)*(pitch/12), gross=P*H+(pitch?W*rise:0), open=win*15+door*21, net=Math.max(0,gross-open), sq=net/100;
+  const sf2=Math.sqrt(1+(pitch/12)*(pitch/12)), slopeLen=(W/2)*sf2;
+  const soffit=2*L, fascia=2*L+4*slopeLen, jch=Math.ceil((P+win*12+door*20)*1.05);
+  let buy='';
+  if(type==='vinyl'){ const bs=sq*1.05; buy=`Vinyl: <span class="alt"><b>${bs.toFixed(1)} squares</b></span> to buy ≈ <span class="alt"><b>${Math.ceil(bs/2)} boxes</b></span> (2 squares a box) · Corner posts: <b>4</b> · Starter strip: <b>${P} lin ft</b>`; }
+  else { const e2=type==='fiber'?5:exp; const lf=net/(e2/12)*1.10; buy=`Lap siding at ${e2} in exposure: <span class="alt"><b>${lf.toFixed(0)} lin ft</b></span> ≈ <span class="alt"><b>${Math.ceil(lf/12)} boards</b></span> at 12 ft`; }
+  $('sdOut').innerHTML=`Net wall <b>${net.toFixed(0)} sq ft</b> = ${sq.toFixed(1)} squares (openings ${open.toFixed(0)} sq ft out)<br>• ${buy}<br>`+
+   `• Soffit: <span class="alt"><b>${soffit.toFixed(0)} sq ft</b></span> (12 in eaves) · Fascia: <span class="alt"><b>${fascia.toFixed(0)} lin ft</b></span> · J-channel: about <span class="alt"><b>${jch} lin ft</b></span>`;
+  const s=Math.min(620/L,170/H), w=L*s, h=H*s, x=(760-w)/2, y=210-h;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.strokeStyle='rgba(232,163,61,.35)'; c.lineWidth=1;
+  for(let py=y+ (5/12)*s*2; py<y+h-2; py+=(5/12)*s*2){ c.beginPath(); c.moveTo(x,py); c.lineTo(x+w,py); c.stroke(); }
+  if(pitch){ const gr=rise*s; c.strokeStyle='#e8a33d'; c.lineWidth=3; c.beginPath(); c.moveTo(x,y); c.lineTo(x+w/2,y-gr); c.lineTo(x+w,y); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('lap lines at exposure · net '+net.toFixed(0)+' sq ft', 380, 248);
+}
+['sdL','sdW','sdH','sdPitch','sdWin','sdDoor','sdType','sdExp'].forEach(id=>$(id).addEventListener('input',siding)); siding();
+
+function insulation(){
+  const L=num('inL'),W=num('inW'),H=num('inH'),win=num('inWin'),door=num('inDoor'),R=parseFloat($('inR').value);
+  const c=ctx('inCanvas'); clear(c,760,260);
+  if(!L||!W||!H){$('inOut').textContent='Enter the building size.';return;}
+  const P=2*(L+W), net=Math.max(0,P*H-win*15-door*21), attic=L*W;
+  const rolls=Math.ceil(net/40), bags=Math.ceil(attic/38*(R/38)), depth=(R/3.5).toFixed(1);
+  $('inOut').innerHTML=`Walls: <b>${net.toFixed(0)} sq ft</b> net → <span class="alt"><b>${rolls} batt rolls</b></span> (15 in × 32 ft, ~40 sq ft each)<br>`+
+   `• Attic: <b>${attic.toFixed(0)} sq ft</b> at R-${R} ≈ <b>${depth} in</b> of cellulose → <span class="alt"><b>${bags} bags</b></span> blown-in<br>`+
+   `• Rim joist / band: <span class="alt"><b>${P} lin ft</b></span> — the most-forgotten air leak in the house; foam or cut-and-cobble it`;
+  const x=180,y=40,w=400,h=150;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.fillStyle='rgba(232,120,160,.35)'; c.fillRect(x+4,y+4,w-8,h-8);
+  c.strokeStyle='#8a6844'; c.lineWidth=5;
+  for(let px=x+40; px<x+w-10; px+=52){ c.beginPath(); c.moveTo(px,y); c.lineTo(px,y+h); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('wall section — batts between studs · attic blown to '+depth+' in', 380, 232);
+}
+['inL','inW','inH','inWin','inDoor','inR'].forEach(id=>$(id).addEventListener('input',insulation)); insulation();
+
+function excavation(){
+  const L=num('exL'),W=num('exW'),D=num('exD'),swell=parseFloat($('exSoil').value),truck=num('exTruck')||12;
+  const c=ctx('exCanvas'); clear(c,760,260);
+  if(!L||!W||!D){$('exOut').textContent='Enter the dig size.';return;}
+  const bank=L*W*D/27, loose=bank*swell, loads=Math.ceil(loose/truck), tons=(loose*1.35).toFixed(0);
+  $('exOut').innerHTML=`In the ground: <b>${bank.toFixed(1)} cu yd</b> (bank) · Dug loose: <span class="alt"><b>${loose.toFixed(1)} cu yd</b></span> — about ${tons} tons<br>`+
+   `• Truck loads: <span class="alt"><b>${loads}</b></span> at ${truck} cu yd a load<br>`+
+   `• What goes back as compacted fill is roughly the bank number — the extra loose dirt is your spoil pile or your haul-away`;
+  const s=Math.min(560/L,150/W), w=L*s, h=W*s, x=(760-w)/2, y=30;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.strokeStyle='rgba(232,163,61,.3)'; c.lineWidth=1;
+  for(let px=x+10; px<x+w-4; px+=16){ c.beginPath(); c.moveTo(px,y+h); c.lineTo(px+10,y); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText(L+' × '+W+' ft dig, '+D+' ft deep', 380, y+h+30);
+}
+['exL','exW','exD','exSoil','exTruck'].forEach(id=>$(id).addEventListener('input',excavation)); excavation();
+
+function deck(){
+  const L=num('dkL'),W=num('dkW'),H=num('dkH'),sp=parseFloat($('dkSpace').value);
+  const c=ctx('dkCanvas'); clear(c,760,330);
+  if(!L||!W){$('dkOut').textContent='Enter the deck size.';return;}
+  const rows=Math.ceil((W*12)/5.625), boards=Math.ceil(rows*1.05);
+  const joists=Math.ceil(L/(sp/12))+1, posts=(Math.ceil(L/6)+1)*2, bags=posts*4;
+  const screws=rows*joists*2, screwBox=Math.max(1,Math.ceil(screws/350));
+  let rail='';
+  if(H>2.5){ const railLF=L+2*W, bal=Math.ceil(railLF*12/5.5); rail=`• Railing (deck over 30 in): <span class="alt"><b>${railLF} lin ft</b></span> on 3 sides · <span class="alt"><b>${bal} balusters</b></span> at ~4 in spacing · top + mid rail boards: <b>${railLF*2} lin ft</b><br>`; }
+  $('dkOut').innerHTML=`Decking: <span class="alt"><b>${boards} boards</b></span> at ${L} ft (${rows} rows + waste)<br>`+
+   `• Joists: <span class="alt"><b>${joists}</b></span> 2×8 at ${sp} in o.c., ${W} ft long · Ledger: <b>${L} lin ft</b> · Beams: <span class="alt"><b>${(4*L).toFixed(0)} lin ft</b></span> (2 lines, doubled)<br>`+
+   `• Posts: <span class="alt"><b>${posts}</b></span> 4×4 or 6×6 · Footing concrete: <span class="alt"><b>${bags} bags</b></span> of 80 lb (4 a hole)<br>`+ rail +
+   `• Deck screws: about <span class="alt"><b>${screwBox} × 5 lb boxes</b></span> (${screws} screws at 2 per crossing)`;
+  const s=Math.min(640/L,240/W), w=L*s, h=W*s, x=(760-w)/2, y=30;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.strokeStyle='rgba(232,163,61,.45)'; c.lineWidth=1;
+  const rowPx=h/rows; for(let i=1;i<rows;i++){ const py=y+i*rowPx; c.beginPath(); c.moveTo(x,py); c.lineTo(x+w,py); c.stroke(); }
+  c.fillStyle='#8a6844';
+  for(let i=0;i<posts/2;i++){ const px=x+ (i/(posts/2-1||1))*w; c.fillRect(px-4,y+h*0.45-4,8,8); c.fillRect(px-4,y+h-8,8,8); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText(rows+' board rows · house side at top', 380, y+h+28);
+}
+['dkL','dkW','dkH','dkSpace'].forEach(id=>$(id).addEventListener('input',deck)); deck();
+
+function floorframing(){
+  const L=num('flL'),W=num('flW'),size=parseFloat($('flSize').value),sp=parseFloat($('flSpace').value);
+  const c=ctx('flCanvas'); clear(c,760,300);
+  if(!L||!W){$('flOut').textContent='Enter the floor size.';return;}
+  const baseMax={8:11.5,10:14,12:16.5}[size], adj=sp===12?1.1:sp===24?0.85:1, maxSpan=baseMax*adj;
+  const spans=Math.max(1,Math.ceil(W/maxSpan)), seg=W/spans;
+  const runs=Math.ceil(L/(sp/12))+1, joists=runs*spans, stock=Math.ceil(seg/2)*2;
+  const rim=2*(L+W), sheets=Math.ceil(L*W/32*1.05), beamLF=(spans-1)*L;
+  $('flOut').innerHTML=`Joists span ${seg.toFixed(1)} ft per section (max planning span ${maxSpan.toFixed(1)} ft for 2×${size} at ${sp} in o.c.)<br>`+
+   `• Joists: <span class="alt"><b>${joists}</b></span> 2×${size} at ${stock} ft${spans>1?` · Center beam${spans>2?'s':''}: <span class="alt"><b>${beamLF} lin ft</b></span> of doubled 2×${size} (posts every ~8 ft)`:''}<br>`+
+   `• Rim / band board: <span class="alt"><b>${rim} lin ft</b></span> · Subfloor: <span class="alt"><b>${sheets} sheets</b></span> of ¾ in 4×8 (glue + screws)`;
+  const s=Math.min(620/L,210/W), w=L*s, h=W*s, x=(760-w)/2, y=30;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.strokeStyle='rgba(232,163,61,.4)'; c.lineWidth=1;
+  for(let px=x+(sp/12)*s; px<x+w-2; px+=(sp/12)*s){ c.beginPath(); c.moveTo(px,y); c.lineTo(px,y+h); c.stroke(); }
+  c.strokeStyle='#4caf7d'; c.lineWidth=3;
+  for(let i=1;i<spans;i++){ const py=y+i*(h/spans); c.beginPath(); c.moveTo(x,py); c.lineTo(x+w,py); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('joists span the '+W+' ft width'+(spans>1?' · green = beam line':'')+' · subfloor '+sheets+' sheets', 380, y+h+28);
+}
+['flL','flW','flSize','flSpace'].forEach(id=>$(id).addEventListener('input',floorframing)); floorframing();
+
+/* ===== HOUSE MODE ===== */
+function hsCalc(){
+  const L=num('hsL'),W=num('hsW'),stories=parseFloat($('hsStories').value),ceilH=num('hsCeil')||9,pitch=num('hsPitch'),roof=$('hsRoof').value,win=num('hsWin'),door=num('hsDoor');
+  const wallH=stories*ceilH, P=2*(L+W), sf=Math.sqrt(1+(pitch/12)*(pitch/12)), rise=(W/2)*(pitch/12);
+  const gableArea=roof==='gable'? W*rise : 0;
+  const gross=P*wallH+gableArea, open=win*15+door*21, net=Math.max(0,gross-open);
+  const studsPerStory=Math.ceil(P/(16/12))+8, studs=studsPerStory*stories, plates=P*3*stories;
+  const partLF=(L+W)*stories, partStuds=Math.ceil(partLF/(16/12))*stories;
+  const sheath=Math.ceil(gross/32), wrap=Math.max(1,Math.ceil(gross/850));
+  const slopeLen=(W/2+1)*sf, roofArea=(L+2)*slopeLen*2, squares=roofArea/100;
+  const bundles=Math.ceil(squares*1.10*3), under=Math.max(1,Math.ceil(roofArea/1000));
+  const pairs=Math.ceil(L/(16/12))+1, rafterLen=slopeLen, rafterStock=Math.ceil(rafterLen/2)*2;
+  const floorsUp=stories-1, joistsF=floorsUp? (Math.ceil(L/(16/12))+1)*floorsUp : 0, subSheets=floorsUp? Math.ceil(L*W/32*1.05)*floorsUp : 0;
+  const slab=(L*W*(4/12))/27*1.10, footing=P*0.033*1.10;
+  const sidingSq=net/100, sheathIn=net;
+  const battRolls=Math.ceil(net/40), atticBags=Math.ceil(L*W/38*(38/38));
+  const dryArea=P*wallH + partLF*wallH*2 + L*W*stories, drySheets=Math.ceil(dryArea*1.10/32);
+  const floorSq=L*W*stories*1.10, paintGal=Math.ceil((P*wallH+partLF*wallH*2)*2/350);
+  const rows=[
+   ['Foundation — slab 4 in', slab.toFixed(1)+' cu yd concrete'],
+   ['Foundation — perimeter footing', footing.toFixed(1)+' cu yd concrete'],
+   ['Wall studs 2×4/2×6, 16 in o.c.', studs+' studs + '+partStuds+' partition studs'],
+   ['Plates (top + bottom)', plates+' lin ft'],
+   ['Wall sheathing 4×8', sheath+' sheets'],
+   ['House wrap 9×100', wrap+' rolls'],
+   ['Rafters', (pairs*2)+' at '+rafterStock+' ft · ridge '+L+' lin ft'],
+   ['Roofing', squares.toFixed(1)+' squares · '+bundles+' bundles · '+under+' underlayment rolls'],
+   ['Siding', sidingSq.toFixed(1)+' squares (net of openings)'],
+   ['Insulation — wall batts', battRolls+' rolls · attic blown-in '+atticBags+' bags (R-38)'],
+   ['Floor systems (upper floors)', floorsUp? joistsF+' joists · '+subSheets+' subfloor sheets' : 'none — slab on grade'],
+   ['Drywall 4×8', drySheets+' sheets'],
+   ['Flooring', floorSq.toFixed(0)+' sq ft with waste'],
+   ['Paint (2 coats, walls)', paintGal+' gallons'],
+   ['Windows / exterior doors', win+' windows · '+door+' doors (order counts)']
+  ];
+  return {L,W,stories,ceilH,wallH,pitch,roof,win,door,P,sf,rise,gross,open,net,rows,slopeLen,roofArea};
+}
+function house(){
+  const d=hsCalc();
+  if(!d.L||!d.W){$('hsOut').textContent='Enter the house size.';return;}
+  $('hsOut').innerHTML=`<b>Whole-house rollup — ${d.L}×${d.W} ft, ${d.stories} stor${d.stories>1?'ies':'y'}, ${d.pitch}/12 ${d.roof} roof:</b><br>`+
+   d.rows.map(r=>'• '+r[0]+': <span class="alt"><b>'+r[1]+'</b></span>').join('<br>');
+  const winPos=(ctx2,n,span)=>{ const a=[]; for(let i=0;i<n;i++) a.push((i+1)*(span/(n+1))); return a; };
+  /* FLOOR PLAN — schematic rooms */
+  let c=ctx('hsPlan'); clear(c,760,430);
+  let s=Math.min(620/d.L,290/d.W), w=d.L*s, h=d.W*s, x=(760-w)/2, y=44;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.lineWidth=2; c.strokeStyle='#a8a49a';
+  c.beginPath(); c.moveTo(x+w*0.55,y); c.lineTo(x+w*0.55,y+h*0.52); c.stroke();
+  c.beginPath(); c.moveTo(x+w*0.55,y+h*0.52); c.lineTo(x+w,y+h*0.52); c.stroke();
+  c.beginPath(); c.moveTo(x+w*0.55,y+h*0.52); c.lineTo(x+w*0.55,y+h); c.stroke();
+  c.beginPath(); c.moveTo(x+w*0.78,y+h*0.52); c.lineTo(x+w*0.78,y+h); c.stroke();
+  c.fillStyle='#f2f0eb'; c.font='bold 14px system-ui'; c.textAlign='center';
+  c.fillText('LIVING', x+w*0.27, y+h*0.30); c.fillText('KITCHEN', x+w*0.27, y+h*0.72);
+  c.fillText('BED 1', x+w*0.77, y+h*0.28); c.fillText('BED 2', x+w*0.66, y+h*0.78); c.fillText('BATH', x+w*0.89, y+h*0.78);
+  c.strokeStyle='#4caf7d'; c.lineWidth=4; c.beginPath(); c.moveTo(x+w*0.22,y+h); c.lineTo(x+w*0.34,y+h); c.stroke();
+  c.fillStyle='#4caf7d'; c.font='bold 13px system-ui'; c.fillText('entry', x+w*0.28, y+h+30);
+  c.strokeStyle='#7ec8e3'; c.lineWidth=4;
+  winPos(c,Math.ceil(d.win/2),w).forEach(px=>{ c.beginPath(); c.moveTo(x+px-9,y); c.lineTo(x+px+9,y); c.stroke(); });
+  c.fillStyle='#f2f0eb'; c.font='bold 16px system-ui';
+  c.fillText(d.L+' ft', x+w/2, y-16);
+  c.save(); c.translate(x-18,y+h/2); c.rotate(-Math.PI/2); c.fillText(d.W+' ft',0,0); c.restore();
+  c.font='13.5px system-ui'; c.fillStyle='#a8a49a';
+  c.fillText('schematic layout for scale — blue ticks are windows, green is the entry', 380, 416);
+  /* ELEVATIONS */
+  const elev=(cid, lenFt, isEnd, flip)=>{
+    const cc=ctx(cid); clear(cc,760,360);
+    const sc=Math.min(600/lenFt, 200/d.wallH), w2=lenFt*sc, h2=d.wallH*sc, gy=300, x2=(760-w2)/2, top=gy-h2;
+    cc.strokeStyle='#a8a49a'; cc.lineWidth=2; cc.beginPath(); cc.moveTo(30,gy); cc.lineTo(730,gy); cc.stroke();
+    cc.strokeStyle='#e8a33d'; cc.lineWidth=3; cc.strokeRect(x2,top,w2,h2);
+    cc.strokeStyle='rgba(232,163,61,.35)'; cc.lineWidth=1;
+    for(let st=1; st<d.stories; st++){ const ly=top+ (d.ceilH*sc)*st; cc.beginPath(); cc.moveTo(x2,ly); cc.lineTo(x2+w2,ly); cc.stroke(); }
+    const rH=(isEnd? d.rise : d.rise*0.45)*sc;
+    cc.strokeStyle='#e8a33d'; cc.lineWidth=3;
+    if(isEnd && d.roof==='gable'){ cc.beginPath(); cc.moveTo(x2-12,top); cc.lineTo(x2+w2/2,top-rH); cc.lineTo(x2+w2+12,top); cc.stroke(); }
+    else if(isEnd){ cc.beginPath(); cc.moveTo(x2-12,top); cc.lineTo(x2+w2*0.18,top-rH); cc.lineTo(x2+w2*0.82,top-rH); cc.lineTo(x2+w2+12,top); cc.stroke(); }
+    else { cc.beginPath(); cc.moveTo(x2-12,top); cc.lineTo(x2+w2+12,top-Math.min(rH,h2*0.4)); cc.lineTo(x2+w2+12,top); cc.closePath(); cc.stroke(); }
+    cc.fillStyle='rgba(126,200,227,.25)'; cc.strokeStyle='#7ec8e3'; cc.lineWidth=2;
+    const nw=isEnd? Math.max(1,Math.round(d.win/6)) : Math.max(1,Math.round(d.win/3));
+    for(let st=0; st<d.stories; st++){ const wy=gy-(st+0.35)*(d.ceilH*sc)-26;
+      for(let i=0;i<nw;i++){ const wx=x2+(i+1)*(w2/(nw+1))-16; cc.fillRect(wx,wy,32,44); cc.strokeRect(wx,wy,32,44); } }
+    cc.fillStyle='#f2f0eb'; cc.font='bold 15px system-ui'; cc.textAlign='center';
+    cc.fillText(lenFt+' ft wide · walls '+d.wallH+' ft'+(isEnd? ' · ridge ≈ '+(d.wallH+d.rise).toFixed(1)+' ft':''), 380, 336);
+  };
+  elev('hsFront', d.L, false, false); elev('hsBack', d.L, false, true);
+  elev('hsEndL', d.W, true, false); elev('hsEndR', d.W, true, true);
+  /* FRONT door drawn on front elevation */
+  c=ctx('hsFront'); const scF=Math.min(600/d.L,200/d.wallH), wF=d.L*scF, xF=(760-wF)/2;
+  c.fillStyle='rgba(76,175,125,.3)'; c.strokeStyle='#4caf7d'; c.lineWidth=2;
+  c.fillRect(xF+wF/2-20, 300-84, 40, 84); c.strokeRect(xF+wF/2-20, 300-84, 40, 84);
+  /* ROOF PLAN */
+  c=ctx('hsRoof'); clear(c,760,330);
+  s=Math.min(620/d.L,220/d.W); w=d.L*s; h=d.W*s; x=(760-w)/2; y=40;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.lineWidth=2;
+  if(d.roof==='gable'){ c.beginPath(); c.moveTo(x,y+h/2); c.lineTo(x+w,y+h/2); c.stroke(); }
+  else { const inset=h/2; c.beginPath(); c.moveTo(x+inset,y+h/2); c.lineTo(x+w-inset,y+h/2); c.stroke();
+    c.beginPath(); c.moveTo(x,y); c.lineTo(x+inset,y+h/2); c.lineTo(x,y+h); c.stroke();
+    c.beginPath(); c.moveTo(x+w,y); c.lineTo(x+w-inset,y+h/2); c.lineTo(x+w,y+h); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText(d.roof+' roof · slope length '+d.slopeLen.toFixed(1)+' ft · '+d.roofArea.toFixed(0)+' sq ft', 380, y+h+30);
+}
+['hsL','hsW','hsStories','hsCeil','hsPitch','hsRoof','hsWin','hsDoor'].forEach(id=>$(id).addEventListener('input',house)); house();
+
+function generateHousePacket(){
+  const d=hsCalc();
+  if(!d.L||!d.W){ alert('Enter the house size first.'); return; }
+  const img=id=>$(id).toDataURL('image/png');
+  const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  $('hsPacket').innerHTML=
+   `<h2 style="font-size:24px; margin-bottom:2px;">BLUEPRINT PACKET — ${d.L}×${d.W} House</h2>`+
+   `<div style="color:#555; font-size:13.5px; margin-bottom:14px;">${d.stories} stor${d.stories>1?'ies':'y'} · Walls ${d.wallH} ft · Roof ${d.pitch}/12 ${d.roof} · Ridge ≈ ${(d.wallH+d.rise).toFixed(1)} ft · Generated ${today} with My Mastermind — planning blueprint: permit review and local code govern; many jurisdictions want a licensed stamp for a house.</div>`+
+   `<h3 style="margin:12px 0 4px;">Floor Plan</h3><img src="${img('hsPlan')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:14px 0 4px;">Front Elevation</h3><img src="${img('hsFront')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:14px 0 4px;">Back Elevation</h3><img src="${img('hsBack')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:14px 0 4px;">Left End Elevation</h3><img src="${img('hsEndL')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:14px 0 4px;">Right End Elevation</h3><img src="${img('hsEndR')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:14px 0 4px;">Roof Plan</h3><img src="${img('hsRoof')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:16px 0 6px;">Whole-House Materials List</h3>`+
+   `<table style="width:100%; border-collapse:collapse; font-size:15px;">`+
+   d.rows.map(r=>`<tr><td style="padding:7px 8px; border-bottom:1px solid #ccc;">${r[0]}</td><td style="padding:7px 8px; border-bottom:1px solid #ccc; text-align:right; font-weight:700;">${r[1]}</td></tr>`).join('')+
+   `</table>`+
+   `<div style="color:#555; font-size:12.5px; margin-top:12px;">Planning takeoff only — refine each line with the matching tool in My Mastermind, and verify structure, snow load and code locally before building. My Mastermind · a Mark Richard Sessions project.</div>`+
+   `<button onclick="window.print()" style="margin-top:16px; background:#191b1f; color:#f5f2ea; border:none; border-radius:10px; padding:14px 22px; font-size:16px; font-weight:700; cursor:pointer;">🖨️ Print / Save Packet as PDF</button>`;
+  $('hsPacket').style.display='block';
+  $('hsPacket').scrollIntoView({behavior:'smooth'});
+}
+$('hsGen').addEventListener('click',generateHousePacket);
+</script>
+
 <script>
 /* PROJECT BASKET + SHORT CHECK */
 window.__basket=[];
@@ -1196,7 +1699,7 @@ document.querySelectorAll('.tool').forEach(sec=>{
 });
 function basketText(){
   const name=$('bkName').value||'My project';
-  return 'JOBSITE MATH — '+name+'\n'+'='.repeat(30)+'\n\n'+window.__basket.map(it=>'## '+it.title+'\n'+it.text).join('\n\n');
+  return 'MY MASTERMIND — '+name+'\n'+'='.repeat(30)+'\n\n'+window.__basket.map(it=>'## '+it.title+'\n'+it.text).join('\n\n');
 }
 $('bkCopy').addEventListener('click',()=>{ if(navigator.clipboard) navigator.clipboard.writeText(basketText()); $('bkCopy').textContent='✅ Copied'; setTimeout(()=>$('bkCopy').textContent='📋 Copy the whole list',1600); });
 $('bkClear').addEventListener('click',()=>{ window.__basket=[]; renderBasket(); });
