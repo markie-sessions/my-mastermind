@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://markie-sessions.github.io/my-mastermind/sitemap.xml
