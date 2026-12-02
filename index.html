@@ -55,6 +55,7 @@
 <header>
   <h1>MY <span>MASTERMIND</span></h1>
   <div class="tag">One app for every trade. Pick your trade — see the job, not just the number. Free, no signup, works offline once loaded — save it to your home screen for the dead zones.</div>
+  <button id="langToggle" style="margin-top:10px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:9px 16px; font-size:14.5px; font-weight:700; cursor:pointer;">🌎 Español (beta)</button>
 </header>
 
 <nav id="tabs">
@@ -314,6 +315,22 @@
   <canvas id="fCanvas" width="760" height="380"></canvas>
   <div class="answer" id="fOut"></div>
   <div class="note">Straight lay at 10% waste. Diagonal runs closer to 15% — the flagship planner calculates that cut-by-cut.</div>
+</section>
+
+
+<section class="tool">
+  <h2>On The 45 — Diagonal Floor Planner ⭐</h2>
+  <p class="sub">The flagship. A 45° diagonal lay, drawn row by row across your room — boards, boxes, and the waste figured honestly.</p>
+  <div class="row">
+    <label>Room length (ft)<input type="number" id="oL" value="12" min="0" step="0.5"></label>
+    <label>Room width (ft)<input type="number" id="oW" value="10" min="0" step="0.5"></label>
+    <label>Plank width (in)<input type="number" id="oPW" value="5" min="0" step="0.25"></label>
+    <label>Plank length (in)<input type="number" id="oPL" value="48" min="0" step="1"></label>
+    <label>Box coverage (sq ft)<input type="number" id="oBox" value="20" min="0" step="1"></label>
+  </div>
+  <canvas id="oCanvas" width="760" height="360"></canvas>
+  <div class="answer" id="oOut"></div>
+  <div class="note">Diagonal waste figured at 15% — the corner cuts are real, and this counts them. Start from the room's focal corner; the first and last rows are triangle cuts off full planks, which is where the waste number comes from.</div>
 </section>
 
 <section class="tool">
@@ -829,6 +846,7 @@
     <div id="qcAskText" style="font-size:16px;"></div>
     <button id="qcCopy" style="margin-top:10px; background:var(--accent); color:#17181c; border:none; border-radius:8px; padding:10px 16px; font-size:14.5px; font-weight:700; cursor:pointer;">📋 Copy the question</button>
   </div>
+  <button id="qcShare" style="margin-top:12px; background:var(--accent2); color:#10130f; border:none; border-radius:8px; padding:11px 18px; font-size:15px; font-weight:800; cursor:pointer;">📤 Share this verdict</button>
   <div class="note">Quantity check only. It does not judge labor rates, job conditions, access, or material grade — a high line can be legit if the site is tough. And if a quote checks out, it checks out: honest contractors are allies, and a fair price is usually labor, access, cleanup, warranty, or schedule — not padded materials.</div>
 </section>
 </div>
@@ -842,6 +860,7 @@
     <label>Job name<input type="text" id="bkName" value="My project" style="width:100%; background:var(--card2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:10px; font-size:16px;"></label>
   </div>
   <div id="bkItems" style="margin-top:12px;"></div>
+  <div id="bkTotal" style="margin-top:6px; font-size:18px;"></div>
   <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
     <button id="bkCopy" style="background:var(--accent); color:#17181c; border:none; border-radius:10px; padding:13px 20px; font-size:15.5px; font-weight:700; cursor:pointer;">📋 Copy the whole list</button>
     <button id="bkPrint" style="background:var(--accent2); color:#10130f; border:none; border-radius:10px; padding:13px 20px; font-size:15.5px; font-weight:800; cursor:pointer;">🖨️ Print the whole list</button>
@@ -849,6 +868,33 @@
   </div>
   <div class="note">The basket lives on this device, in this page — no account, nothing uploaded. Close the page and it's gone, same as a paper list left on the dash.</div>
 </section>
+
+<section class="tool">
+  <h2>Your Price Book — Dollar Totals</h2>
+  <p class="sub">Set what YOU pay for the common stuff. When you add a tool's list to the basket, My Mastermind estimates that line's cost from your prices — you can still type over any line. Prices save on this device.</p>
+  <div class="row">
+    <label>Concrete ($/cu yd)<input type="number" id="pb_yd" value="165" min="0" step="1"></label>
+    <label>Concrete bag 80 lb ($)<input type="number" id="pb_bag" value="6" min="0" step="0.25"></label>
+    <label>Shingle bundle ($)<input type="number" id="pb_bundle" value="38" min="0" step="1"></label>
+    <label>Sheathing sheet 4×8 ($)<input type="number" id="pb_sheet" value="18" min="0" step="0.5"></label>
+    <label>Drywall sheet ($)<input type="number" id="pb_sheetdry" value="14" min="0" step="0.5"></label>
+    <label>Stud / board each ($)<input type="number" id="pb_stud" value="4.50" min="0" step="0.25"></label>
+    <label>Long board / joist each ($)<input type="number" id="pb_board" value="12" min="0" step="0.5"></label>
+    <label>Block each ($)<input type="number" id="pb_block" value="2.60" min="0" step="0.1"></label>
+    <label>Roll — wrap ($)<input type="number" id="pb_rollwrap" value="120" min="0" step="5"></label>
+    <label>Roll — batt insulation ($)<input type="number" id="pb_rollbatt" value="55" min="0" step="5"></label>
+    <label>Roll — underlayment ($)<input type="number" id="pb_roll" value="95" min="0" step="5"></label>
+    <label>Siding ($/square)<input type="number" id="pb_square" value="180" min="0" step="5"></label>
+    <label>Paint ($/gallon)<input type="number" id="pb_gallon" value="38" min="0" step="1"></label>
+    <label>Fence panel ($)<input type="number" id="pb_panel" value="65" min="0" step="5"></label>
+    <label>Post ($)<input type="number" id="pb_post" value="14" min="0" step="1"></label>
+    <label>Flooring box ($)<input type="number" id="pb_box" value="45" min="0" step="1"></label>
+    <label>Gravel ($/ton)<input type="number" id="pb_ton" value="28" min="0" step="1"></label>
+    <label>Rebar stick 20 ft ($)<input type="number" id="pb_stick" value="9" min="0" step="0.5"></label>
+  </div>
+  <div class="note">Defaults are 2026 national ballparks — your yard's prices are the truth, so set them. Estimates read the quantities in each tool's answer; a line with no countable unit just stays blank for you to price by hand.</div>
+</section>
+
 <section class="tool">
   <h2>Mid-Job: What Am I Short?</h2>
   <p class="sub">The second-trip calculator. The job needs it, you already bought some — here's what's actually left to get.</p>
@@ -2158,14 +2204,95 @@ function budget(){
 </script>
 
 <script>
+/* ===== v12: PRICE LAYER, QC SHARE, ON THE 45, SPANISH BETA ===== */
+function pbVal(id){ const e=$(id); const v=e?parseFloat(e.value):0; return isNaN(v)?0:v; }
+window.__estimateCost=function(title,text){
+  const prices={ 'cu yd':pbVal('pb_yd'), 'bags':pbVal('pb_bag'), 'bundles':pbVal('pb_bundle'),
+    'sheets': title.indexOf('Drywall')>=0? pbVal('pb_sheetdry') : pbVal('pb_sheet'),
+    'studs':pbVal('pb_stud'), 'boards':pbVal('pb_board'), 'blocks':pbVal('pb_block'),
+    'rolls': title.indexOf('Insulation')>=0? pbVal('pb_rollbatt') : title.indexOf('Sheathing')>=0? pbVal('pb_rollwrap') : pbVal('pb_roll'),
+    'squares':pbVal('pb_square'), 'gallons':pbVal('pb_gallon'), 'panels':pbVal('pb_panel'),
+    'posts':pbVal('pb_post'), 'boxes':pbVal('pb_box'), 'tons': title.indexOf('Excavation')>=0? 0 : pbVal('pb_ton'), 'sticks':pbVal('pb_stick') };
+  const seen={}; const re=/([\d,]+(?:\.\d+)?)\s*(cu yd|bags|bundles|sheets|studs|boards|blocks|rolls|squares|gallons|panels|posts|boxes|tons|sticks)\b/g; let m;
+  while((m=re.exec(text))){ const q=parseFloat(m[1].replace(/,/g,'')); const u=m[2]; if(!seen[u]||q>seen[u]) seen[u]=q; }
+  let total=0; for(const u in seen){ if(prices[u]) total+=seen[u]*prices[u]; }
+  return total>0? Math.round(total) : '';
+};
+function basketTotal(){
+  const bt=$('bkTotal'); if(!bt) return;
+  let sum=0, any=false;
+  window.__basket.forEach(it=>{ const v=parseFloat(it.cost); if(!isNaN(v)){ sum+=v; any=true; } });
+  bt.innerHTML= any? 'Estimated materials total: <b style="color:var(--accent);">$'+sum.toLocaleString()+'</b> <span style="font-size:13.5px; color:var(--dim);">(from your price book — edit any line)</span>' : '';
+}
+try{ const saved=JSON.parse(localStorage.getItem('mm-prices')||'{}'); Object.keys(saved).forEach(k=>{ const e=$(k); if(e) e.value=saved[k]; }); }catch(e){}
+document.querySelectorAll('[id^="pb_"]').forEach(inp=>inp.addEventListener('input',()=>{ try{ const o={}; document.querySelectorAll('[id^="pb_"]').forEach(i2=>o[i2.id]=i2.value); localStorage.setItem('mm-prices', JSON.stringify(o)); }catch(e){} }));
+
+/* QC SHARE */
+$('qcShare').addEventListener('click',()=>{
+  const type=$('qcType').selectedOptions[0].textContent;
+  const body='QUOTE CHECK — My Mastermind\nJob: '+type+'\n'+$('qcOut').innerText.trim()+
+   ($('qcAsk').style.display!=='none' ? '\nThe question to ask: '+$('qcAskText').textContent : '')+
+   '\n\nChecked free with My Mastermind — see the job, check the math: https://markie-sessions.github.io/my-mastermind/';
+  if(navigator.share){ navigator.share({title:'Quote Check — My Mastermind', text:body}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(body); $('qcShare').textContent='✅ Copied — paste it anywhere'; setTimeout(()=>$('qcShare').textContent='📤 Share this verdict',1800); }
+});
+
+/* ON THE 45 */
+function onthe45(){
+  const L=num('oL'),W=num('oW'),pw=num('oPW'),pl=num('oPL'),box=num('oBox')||20;
+  const c=ctx('oCanvas'); clear(c,760,360);
+  if(!L||!W||!pw||!pl){$('oOut').textContent='Enter the room size and plank size.';return;}
+  const area=L*W, buy=area*1.15, pwF=pw/12, LF=buy/pwF, boards=Math.ceil(LF/(pl/12)), boxes=Math.ceil(buy/box), diag=Math.sqrt(L*L+W*W);
+  $('oOut').innerHTML=`Room <b>${area.toFixed(0)} sq ft</b> · diagonal lay at 15% waste → buy <span class="alt"><b>${buy.toFixed(0)} sq ft</b></span><br>`+
+   `• Planks: <span class="alt"><b>${boards}</b></span> at ${pl} in (${LF.toFixed(0)} lin ft of plank) · Boxes: <span class="alt"><b>${boxes}</b></span> at ${box} sq ft<br>`+
+   `• Longest run across the room: <b>${diag.toFixed(1)} ft</b> — lay toward the light and the longest sight line`;
+  const s=Math.min(600/L,260/W), w=L*s, h=W*s, x=(760-w)/2, y=36;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip();
+  c.strokeStyle='rgba(232,163,61,.5)'; c.lineWidth=Math.max(1.5, pwF*s*0.8);
+  const step=pwF*1.4142*s;
+  for(let x0=x-h; x0<x+w; x0+=step){ c.beginPath(); c.moveTo(x0,y+h); c.lineTo(x0+h,y); c.stroke(); }
+  c.restore();
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('45° lay · '+boards+' planks · corner cuts are the waste', 380, y+h+28);
+}
+['oL','oW','oPW','oPL','oBox'].forEach(id=>$(id).addEventListener('input',onthe45)); onthe45();
+
+/* SPANISH (beta) — navigation, titles, subtitles, main buttons */
+const ES_NAV={concrete:'🧱 Concreto',fence:'🚧 Cerca',landscaping:'🌱 Jardinería',framing:'🔨 Estructura',flooring:'📐 Pisos',finish:'🪟 Acabados',kitchenbath:'🛁 Cocina y Baño',barn:'🏚️ Granero',blueprint:'🗺️ Planos',roofshell:'🏠 Techo y Exterior',site:'🚜 Terreno y Terraza',mep:'⚡ Sistemas',budget:'💰 Presupuesto',quotecheck:'✅ Revisar Cotización',basket:'🧺 Lista del Proyecto'};
+const ES_TAG='Un app para cada oficio. Elige tu oficio — ve el trabajo, no solo el número. Gratis, sin registro, funciona sin señal una vez cargada — guárdala en tu pantalla de inicio para las zonas sin cobertura.';
+const ES_H2={'Concrete Slab':'Losa de Concreto','Concrete Wall / Footing':'Muro / Zapata de Concreto','Block Wall — CMU & Mortar':'Muro de Block — CMU y Mortero','Rebar — Slab Grid':'Varilla — Malla para Losa','Fence Run — Panels or Pickets':'Cerca — Paneles o Estacas','Mulch, Gravel & Topsoil':'Mantillo, Grava y Tierra','Sod':'Césped en Rollo','Paver Patio':'Patio de Adoquines','Stud Wall':'Muro de Montantes','Board Feet':'Pies Tabla','Stair Stringer & Step Layout':'Escalera — Zancas y Peldaños','Floor Framing — Joists & Subfloor':'Piso — Viguetas y Contrapiso','Flooring Layout':'Distribución de Piso','On The 45 — Diagonal Floor Planner ⭐':'On The 45 — Piso en Diagonal ⭐','Tile':'Azulejo','Trim — Baseboard & Casing':'Molduras — Zócalo y Marcos','Paint':'Pintura','Drywall':'Tablaroca','Kitchen Cabinets & Countertop':'Gabinetes y Encimera','Kitchen Backsplash':'Salpicadero de Cocina','Shower / Tub Surround Tile':'Azulejo de Ducha / Tina','Bathroom Floor & Vanity Top':'Piso de Baño y Tocador','Pole Barn Estimator':'Estimador de Granero','Roofing — Shingles':'Techo — Tejas','Rafter & Roof Framing':'Cabios y Estructura de Techo','Wall Sheathing & House Wrap':'Revestimiento y Membrana','Siding & Soffit':'Revestimiento Exterior y Sofito','Insulation — Walls & Attic':'Aislamiento — Muros y Ático','Metal Roofing — Panels':'Techo de Metal — Paneles','Gutters & Downspouts':'Canalones y Bajantes','Excavation & Earthwork':'Excavación y Tierra','Deck Builder':'Constructor de Terrazas','Driveway — Gravel, Concrete or Asphalt':'Entrada — Grava, Concreto o Asfalto','Electrical — Service Load Estimate':'Electricidad — Carga del Servicio','Plumbing — Fixture Units & Pipe Size':'Plomería — Unidades y Tubería','HVAC — Size Estimate':'Clima — Tamaño del Equipo','Septic — Tank & Field Size':'Séptico — Tanque y Campo','Whole-House Budget Estimator':'Presupuesto de Casa Completa','Quote Check — for Homeowners':'Revisar Cotización — para Propietarios','Project Basket — the Whole Job, One List':'Lista del Proyecto — Todo en Una Lista','Your Price Book — Dollar Totals':'Tus Precios — Totales en Dólares','Mid-Job: What Am I Short?':'A Mitad del Trabajo: ¿Qué Me Falta?','Blueprint Studio — Pole Building':'Estudio de Planos — Granero','Blueprint Studio — House':'Estudio de Planos — Casa','Blueprint Studio — Landscaping':'Estudio de Planos — Jardinería'};
+const ES_SUB={'Concrete Slab':'Bolsas o yardas — con la losa dibujada a escala.','Concrete Wall / Footing':'Un tramo recto — muro de cimentación, zapata o bordillo.','Block Wall — CMU & Mortar':'Cantidad de blocks, bolsas de mortero y relleno de celdas.','Rebar — Slab Grid':'Varillas en ambos sentidos, pies totales, piezas de 20 pies y peso.','Fence Run — Panels or Pickets':'Postes, paneles o estacas, rieles y concreto — dibujado a escala.','Mulch, Gravel & Topsoil':'Yardas para camas, caminos y relleno.','Sod':'Rollos o pies cuadrados de césped para el área.','Paver Patio':'Adoquines, base y arena para tu patio.','Stud Wall':'Montantes, placas y revestimiento para un muro.','Board Feet':'Pies tabla para madera en bruto.','Stair Stringer & Step Layout':'Contrahuellas, huellas y zancas — dibujado y verificado.','Floor Framing — Joists & Subfloor':'Viguetas con verificación de claro, viga central si hace falta, y hojas de contrapiso.','Flooring Layout':'Tablones dibujados fila por fila en tu cuarto.','On The 45 — Diagonal Floor Planner ⭐':'El insignia. Piso en diagonal a 45°, dibujado fila por fila — tablones, cajas y el desperdicio contado con honestidad.','Tile':'Azulejos, adhesivo y boquilla para pisos y duchas.','Trim — Baseboard & Casing':'Pies lineales y la mejor mezcla de piezas.','Paint':'Galones por cuarto, con las capas contadas.','Drywall':'Hojas, lodo y cinta para el cuarto.','Kitchen Cabinets & Countertop':'Pies lineales de gabinete y encimera.','Kitchen Backsplash':'Azulejo para el salpicadero.','Shower / Tub Surround Tile':'Azulejo para ducha o tina.','Bathroom Floor & Vanity Top':'Piso y encimera del baño.','Pole Barn Estimator':'Postes, correas, láminas y tornillos para el granero completo.','Roofing — Shingles':'Cuadrados, paquetes, membrana, barrera de hielo, cumbrera y borde — techo dibujado con su pendiente.','Rafter & Roof Framing':'Largo del cabio con cola, cantidad, cumbrera y viguetas — triángulo dibujado exacto.','Wall Sheathing & House Wrap':'Hojas para los muros exteriores, con gabletes, más rollos de membrana.','Siding & Soffit':'Cuadrados de revestimiento sin las aberturas, más sofito, fascia y canal J.','Insulation — Walls & Attic':'Rollos para los muros y bolsas sopladas para el ático.','Metal Roofing — Panels':'Paneles, largos, molduras y tornillos.','Gutters & Downspouts':'Pies de canalón, secciones, bajantes, codos y ganchos.','Excavation & Earthwork':'Volumen de excavación, yardas sueltas y viajes de camión.','Deck Builder':'Tablones dibujados fila por fila, viguetas, vigas, postes, concreto y barandal.','Driveway — Gravel, Concrete or Asphalt':'Toneladas o yardas para toda la entrada, dibujada a escala.','Electrical — Service Load Estimate':'Cálculo de carga nivel planificación: qué tamaño de panel pide la casa.','Plumbing — Fixture Units & Pipe Size':'Cuenta los muebles y obtén las unidades y tamaños de tubería.','HVAC — Size Estimate':'Tamaño aproximado de horno y aire por clima y aislamiento.','Septic — Tank & Field Size':'Galones del tanque y largo del campo por recámaras y suelo.','Whole-House Budget Estimator':'La casa completa, fase por fase, en dólares.','Quote Check — for Homeowners':'¿Tienes una cotización? Revisa las cantidades contra las matemáticas.','Project Basket — the Whole Job, One List':'Junta las listas de cada herramienta en una sola lista para el aserradero.','Your Price Book — Dollar Totals':'Pon TUS precios y la lista del proyecto suma los dólares sola.','Mid-Job: What Am I Short?':'La calculadora del segundo viaje: lo que falta, exacto.','Blueprint Studio — Pole Building':'Diseña el edificio completo: planta, elevaciones, techo y lista de materiales.','Blueprint Studio — House':'Diseña una casa completa: planta, 4 elevaciones, techo, sitio, cimentación y materiales.','Blueprint Studio — Landscaping':'El lote completo: casa, entrada, patio, camas y cerca en un plano, con materiales.'};
+const ES_BTN={'🧺 Add to Basket':'🧺 Añadir a la Lista','📋 Copy list to text':'📋 Copiar la Lista','📤 Share this verdict':'📤 Compartir el Resultado','📋 Copy the question':'📋 Copiar la Pregunta','📋 Copy the whole list':'📋 Copiar Toda la Lista','🖨️ Print the whole list':'🖨️ Imprimir Toda la Lista','Clear basket':'Vaciar la Lista','📋 GENERATE FULL BLUEPRINT PACKET':'📋 GENERAR EL PAQUETE DE PLANOS','📋 GENERATE HOUSE BLUEPRINT PACKET':'📋 GENERAR EL PAQUETE DE LA CASA','📋 GENERATE LANDSCAPING PACKET':'📋 GENERAR EL PAQUETE DE JARDINERÍA','🖨️ Print this blueprint':'🖨️ Imprimir este Plano'};
+function mmLang(){ try{ return localStorage.getItem('mm-lang')||'en'; }catch(e){ return 'en'; } }
+function applyLang(lang){
+  document.querySelectorAll('nav button[data-t]').forEach(b=>{ if(!b.dataset.en) b.dataset.en=b.textContent; b.textContent= lang==='es'&&ES_NAV[b.dataset.t]? ES_NAV[b.dataset.t] : b.dataset.en; });
+  const tag=document.querySelector('.tag'); if(tag){ if(!tag.dataset.en) tag.dataset.en=tag.textContent; tag.textContent= lang==='es'? ES_TAG : tag.dataset.en; }
+  document.querySelectorAll('.tool').forEach(sec=>{ const h2=sec.querySelector('h2'), sub=sec.querySelector('p.sub'); if(!h2) return;
+    if(!h2.dataset.en) h2.dataset.en=h2.textContent.trim();
+    const key=h2.dataset.en;
+    if(sub&&!sub.dataset.en) sub.dataset.en=sub.textContent.trim();
+    h2.textContent= lang==='es'&&ES_H2[key]? ES_H2[key] : key;
+    if(sub) sub.textContent= lang==='es'&&ES_SUB[key]? ES_SUB[key] : sub.dataset.en; });
+  document.querySelectorAll('button').forEach(b=>{ const t=b.textContent.trim(); if(!b.dataset.en) b.dataset.en=t;
+    b.textContent= lang==='es'&&ES_BTN[b.dataset.en]? ES_BTN[b.dataset.en] : b.dataset.en; });
+  $('langToggle').textContent= lang==='es'? '🌎 English' : '🌎 Español (beta)';
+}
+$('langToggle').addEventListener('click',()=>{ const next= mmLang()==='es'? 'en':'es'; try{ localStorage.setItem('mm-lang', next); }catch(e){} applyLang(next); });
+window.addEventListener('load',()=>applyLang(mmLang()));
+</script>
+
+<script>
 /* PROJECT BASKET + SHORT CHECK */
 window.__basket=[];
 function renderBasket(){
   $('bkNav').textContent='🧺 Project Basket'+(window.__basket.length?' ('+window.__basket.length+')':'');
   const box=$('bkItems');
   if(!window.__basket.length){ box.innerHTML='<div style="color:var(--dim); font-size:15.5px;">Basket is empty. Run a tool, tap “Add to Basket,” and it lands here.</div>'; return; }
-  box.innerHTML=window.__basket.map((it,i)=>`<div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px;"><div style="display:flex; justify-content:space-between; align-items:center;"><b>${it.title}</b><button data-rm="${i}" style="background:none; border:1px solid var(--line); color:var(--dim); border-radius:6px; padding:4px 10px; cursor:pointer;">✕ remove</button></div><div style="font-size:14.5px; margin-top:4px; white-space:pre-line;">${it.text}</div></div>`).join('');
+  box.innerHTML=window.__basket.map((it,i)=>`<div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px;"><div style="display:flex; justify-content:space-between; align-items:center;"><b>${it.title}</b><button data-rm="${i}" style="background:none; border:1px solid var(--line); color:var(--dim); border-radius:6px; padding:4px 10px; cursor:pointer;">✕ remove</button></div><div style="font-size:14.5px; margin-top:4px; white-space:pre-line;">${it.text}</div><div style="margin-top:8px; font-size:14.5px; color:var(--dim);">Est. cost $ <input data-cost="${i}" type="number" min="0" step="1" value="${it.cost||''}" placeholder="—" style="width:110px; background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:6px; padding:6px 8px; font-size:15px;"></div></div>`).join('');
   box.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{ window.__basket.splice(parseInt(b.dataset.rm),1); renderBasket(); }));
+  box.querySelectorAll('[data-cost]').forEach(inp=>inp.addEventListener('input',()=>{ window.__basket[parseInt(inp.dataset.cost)].cost=inp.value; basketTotal(); }));
+  basketTotal();
 }
 document.querySelectorAll('.tool').forEach(sec=>{
   const ans=sec.querySelector('.answer'); if(!ans||sec.closest('#trade-basket')) return;
@@ -2174,7 +2301,7 @@ document.querySelectorAll('.tool').forEach(sec=>{
   btn.textContent='🧺 Add to Basket';
   btn.style.cssText='margin:10px 0 0 8px; background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 14px; font-size:13.5px; font-weight:600; cursor:pointer;';
   btn.addEventListener('click',()=>{
-    window.__basket.push({title, text:ans.innerText.trim()});
+    window.__basket.push({title, text:ans.innerText.trim(), cost:(window.__estimateCost? window.__estimateCost(title, ans.innerText.trim()) : '')});
     renderBasket();
     btn.textContent='✅ In the basket'; setTimeout(()=>btn.textContent='🧺 Add to Basket',1600);
   });
