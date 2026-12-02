@@ -69,6 +69,8 @@
   <button data-t="blueprint">🗺️ Blueprint Studio</button>
 <button data-t="roofshell">🏠 Roof &amp; Shell</button>
 <button data-t="site">🚜 Site &amp; Deck</button>
+<button data-t="mep">⚡ MEP</button>
+<button data-t="budget">💰 Budget</button>
 <button data-t="quotecheck">✅ Quote Check</button>
 <button data-t="basket" id="bkNav">🧺 Project Basket</button>
 </nav>
@@ -100,6 +102,40 @@
   <div class="answer" id="wOut"></div>
   <div class="note">Includes 10% extra. Rebar not included — figure separately by your local code.</div>
 </section>
+
+<section class="tool">
+  <h2>Block Wall — CMU &amp; Mortar</h2>
+  <p class="sub">Concrete block count, mortar bags, and grout if you're filling cells.</p>
+  <div class="row">
+    <label>Wall length (ft)<input type="number" id="blL" value="40" min="0" step="0.5"></label>
+    <label>Wall height (ft)<input type="number" id="blH" value="8" min="0" step="0.5"></label>
+    <label>Cell fill
+      <select id="blFill"><option value="0">No grout fill</option><option value="0.3">Vertical cores at 32 in o.c.</option><option value="1">Fill every cell</option></select>
+    </label>
+  </div>
+  <canvas id="blCanvas" width="760" height="280"></canvas>
+  <div class="answer" id="blOut"></div>
+  <div class="note">Standard 8×8×16 block with ⅜ in mortar joints — 1.125 blocks per sq ft of wall, plus 5% breakage. Mortar figured on 80 lb premix bags at ~35 blocks a bag.</div>
+</section>
+
+<section class="tool">
+  <h2>Rebar — Slab Grid</h2>
+  <p class="sub">Bars both ways, total footage, 20 ft sticks with laps, and weight.</p>
+  <div class="row">
+    <label>Slab length (ft)<input type="number" id="rbL" value="30" min="0" step="0.5"></label>
+    <label>Slab width (ft)<input type="number" id="rbW" value="24" min="0" step="0.5"></label>
+    <label>Grid spacing
+      <select id="rbSpace"><option value="12">12 in o.c.</option><option value="18" selected>18 in o.c.</option><option value="24">24 in o.c.</option></select>
+    </label>
+    <label>Bar size
+      <select id="rbSize"><option value="0.376">#3 (⅜ in)</option><option value="0.668" selected>#4 (½ in)</option><option value="1.043">#5 (⅝ in)</option></select>
+    </label>
+  </div>
+  <canvas id="rbCanvas" width="760" height="300"></canvas>
+  <div class="answer" id="rbOut"></div>
+  <div class="note">Sticks figured at 20 ft with 5% for laps and cuts. Chairs/dobies to hold the grid at height are on you — figure a bag per 100 sq ft.</div>
+</section>
+
 </div>
 
 <!-- ============ FENCE ============ -->
@@ -571,6 +607,35 @@
   <div class="answer" id="inOut"></div>
   <div class="note">Wall batts figured on 15 in rolls covering ~40 sq ft each. Blown-in bags figured for cellulose (≈1 bag per 38 sq ft at R-38, scaled by R) — always confirm against the bag chart for your material and machine.</div>
 </section>
+
+<section class="tool">
+  <h2>Metal Roofing — Panels</h2>
+  <p class="sub">Panel count and lengths, trim, and screws for a standing-seam or ag-panel roof.</p>
+  <div class="row">
+    <label>Building length (ft)<input type="number" id="mrL" value="40" min="0" step="0.5"></label>
+    <label>Building width (ft)<input type="number" id="mrW" value="30" min="0" step="0.5"></label>
+    <label>Roof pitch (x/12)<input type="number" id="mrPitch" value="6" min="0" step="0.5"></label>
+    <label>Eave overhang (in)<input type="number" id="mrOH" value="12" min="0" step="1"></label>
+  </div>
+  <canvas id="mrCanvas" width="760" height="280"></canvas>
+  <div class="answer" id="mrOut"></div>
+  <div class="note">Panels figured at 3 ft coverage. Order panels cut to the slope length — the number shown is the cut length, eave to ridge, overhang included.</div>
+</section>
+
+<section class="tool">
+  <h2>Gutters &amp; Downspouts</h2>
+  <p class="sub">Gutter footage, sections, downspouts, elbows and hangers for the eaves.</p>
+  <div class="row">
+    <label>Eave length per side (ft)<input type="number" id="gtL" value="40" min="0" step="0.5"></label>
+    <label>Eaves with gutters
+      <select id="gtSides"><option value="2">2 sides (gable roof)</option><option value="4">All 4 sides (hip roof)</option></select>
+    </label>
+  </div>
+  <canvas id="gtCanvas" width="760" height="240"></canvas>
+  <div class="answer" id="gtOut"></div>
+  <div class="note">Downspouts figured about every 35 ft of gutter, 3 elbows each (2 at the top, 1 at the shoe). Hangers every 2 ft. 10 ft gutter sections.</div>
+</section>
+
 </div>
 
 <!-- ============ SITE & DECK ============ -->
@@ -606,6 +671,113 @@
   <canvas id="dkCanvas" width="760" height="330"></canvas>
   <div class="answer" id="dkOut"></div>
   <div class="note">5/4 decking at 5.5 in wide with a ⅛ in gap. Footings figured as 12 in holes, 36 in deep (frost) — check your local frost line. Railing figured when the deck is over 30 in high, on the three open sides. Joist span over ~10 ft wants a second beam — posts and beams here are figured with two beam lines.</div>
+</section>
+
+<section class="tool">
+  <h2>Driveway — Gravel, Concrete or Asphalt</h2>
+  <p class="sub">Tons or yards for the whole drive, drawn to scale.</p>
+  <div class="row">
+    <label>Length (ft)<input type="number" id="dvL" value="50" min="0" step="1"></label>
+    <label>Width (ft)<input type="number" id="dvW" value="12" min="0" step="0.5"></label>
+    <label>Material
+      <select id="dvMat"><option value="gravel">Gravel (4 in deep)</option><option value="concrete">Concrete (4 in)</option><option value="asphalt">Asphalt (2 in surface)</option></select>
+    </label>
+  </div>
+  <canvas id="dvCanvas" width="760" height="260"></canvas>
+  <div class="answer" id="dvOut"></div>
+  <div class="note">Gravel includes 10% for settling and spread — a fresh gravel drive on bare dirt wants a fabric layer and a thicker first lift; this is the maintenance-lift math. Asphalt tons at ~110 lb per sq ft per inch of thickness.</div>
+</section>
+
+</div>
+
+
+<!-- ============ MEP ============ -->
+<div class="trade" id="trade-mep">
+<section class="tool">
+  <h2>Electrical — Service Load Estimate</h2>
+  <p class="sub">Planning-level NEC-style load math: what size panel the house wants. An electrician's real load calc governs — this gets you the right conversation and the right budget.</p>
+  <div class="row">
+    <label>House size (sq ft)<input type="number" id="elSq" value="1500" min="0" step="50"></label>
+    <label>Electric range
+      <select id="elRange"><option value="8000">Yes (8,000 VA)</option><option value="0">No / gas</option></select>
+    </label>
+    <label>Electric dryer
+      <select id="elDryer"><option value="5000">Yes (5,000 VA)</option><option value="0">No / gas</option></select>
+    </label>
+    <label>Electric water heater
+      <select id="elWH"><option value="4500">Yes (4,500 VA)</option><option value="0">No / gas</option></select>
+    </label>
+    <label>AC size
+      <select id="elAC"><option value="0">No AC</option><option value="3400">2 ton</option><option value="5100" selected>3 ton</option><option value="6800">4 ton</option><option value="8500">5 ton</option></select>
+    </label>
+    <label>Other big loads (VA — hot tub, EV charger…)<input type="number" id="elExtra" value="0" min="0" step="500"></label>
+  </div>
+  <div class="answer" id="elOut"></div>
+  <div class="note">General lighting at 3 VA per sq ft plus kitchen/laundry circuits, with the standard demand factors (first 10 kVA at 100%, the rest at 40%). AC and heat don't run against each other — the larger one counts; this estimate counts AC only.</div>
+</section>
+
+<section class="tool">
+  <h2>Plumbing — Fixture Units &amp; Pipe Size</h2>
+  <p class="sub">Count the fixtures, get the drainage fixture units and the planning pipe sizes.</p>
+  <div class="row">
+    <label>Toilets<input type="number" id="plWC" value="2" min="0" step="1"></label>
+    <label>Tubs / showers<input type="number" id="plTub" value="2" min="0" step="1"></label>
+    <label>Sinks / lavs<input type="number" id="plLav" value="3" min="0" step="1"></label>
+    <label>Kitchen sinks<input type="number" id="plKit" value="1" min="0" step="1"></label>
+    <label>Dishwashers<input type="number" id="plDW" value="1" min="0" step="1"></label>
+    <label>Clothes washers<input type="number" id="plCW" value="1" min="0" step="1"></label>
+  </div>
+  <div class="answer" id="plOut"></div>
+  <div class="note">Private-use fixture units (IPC-style): toilet 3 DFU, tub/shower 2, lav 1, kitchen sink 2, dishwasher 2, washer 2. Drain size is a planning read — your plumber and local code table rule.</div>
+</section>
+
+<section class="tool">
+  <h2>HVAC — Size Estimate</h2>
+  <p class="sub">Rule-of-thumb furnace and AC sizing by climate and insulation. A Manual J calc is the real answer — this is the budget-and-ballpark answer.</p>
+  <div class="row">
+    <label>House size (sq ft)<input type="number" id="hvSq" value="1500" min="0" step="50"></label>
+    <label>Ceiling height (ft)<input type="number" id="hvCeil" value="9" min="0" step="1"></label>
+    <label>Climate
+      <select id="hvZone"><option value="55,500">Very cold (Upper Midwest / New England)</option><option value="45,575">Cold (Midwest / Mid-Atlantic)</option><option value="35,600" selected>Moderate</option><option value="25,525">Warm / hot (South / Southwest)</option></select>
+    </label>
+    <label>Insulation &amp; sealing
+      <select id="hvIns"><option value="1.15">Older / leaky (×1.15)</option><option value="1" selected>Average (×1.0)</option><option value="0.9">New / tight (×0.9)</option></select>
+    </label>
+  </div>
+  <div class="answer" id="hvOut"></div>
+  <div class="note">Heating at the zone's BTU per sq ft, cooling by sq ft per ton, both adjusted for ceiling height and tightness. Oversizing is its own problem — short-cycling AC doesn't dehumidify; when in doubt, the Manual J wins.</div>
+</section>
+
+<section class="tool">
+  <h2>Septic — Tank &amp; Field Size</h2>
+  <p class="sub">Tank gallons and drain-field trench length by bedrooms and soil. The health department has the final word — this is the planning number.</p>
+  <div class="row">
+    <label>Bedrooms
+      <select id="seBR"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+    </label>
+    <label>Soil
+      <select id="seSoil"><option value="0.8">Sand — drinks fast</option><option value="0.5" selected>Loam — average</option><option value="0.3">Clay — slow</option></select>
+    </label>
+  </div>
+  <div class="answer" id="seOut"></div>
+  <div class="note">Flow figured at 150 gallons a day per bedroom. Field sized by the soil's application rate over 3 ft wide trenches. Most counties set a minimum tank (often 1,000 gal) and require a perc test — never skip the perc test.</div>
+</section>
+</div>
+
+<!-- ============ BUDGET ============ -->
+<div class="trade" id="trade-budget">
+<section class="tool">
+  <h2>Whole-House Budget Estimator</h2>
+  <p class="sub">The whole build, phase by phase — so a homeowner can see where a quote's money is supposed to go, and a builder can sanity-check his own bid.</p>
+  <div class="row">
+    <label>House size (sq ft)<input type="number" id="bgSq" value="1500" min="0" step="50"></label>
+    <label>Finish level
+      <select id="bgLvl"><option value="150">Builder basic — $150/sq ft</option><option value="200" selected>Mid-range — $200/sq ft</option><option value="275">High finish — $275/sq ft</option><option value="350">Custom — $350/sq ft</option></select>
+    </label>
+  </div>
+  <canvas id="bgCanvas" width="760" height="430"></canvas>
+  <div class="answer" id="bgOut"></div>
+  <div class="note">2026 national planning ranges — your zip code can swing these 30% either way, and land, well/septic and utility hookups are NOT in this number. Phase shares are typical new-build splits; use them to spot a quote that's heavy in one phase and light in another.</div>
 </section>
 </div>
 
@@ -748,11 +920,47 @@
   <canvas id="hsEndR" width="760" height="360"></canvas>
   <h3 style="margin:14px 0 6px;">Roof Plan</h3>
   <canvas id="hsRoof" width="760" height="330"></canvas>
+  <div class="row" style="margin-top:14px;">
+    <label>Lot length (ft)<input type="number" id="hsLotL" value="120" min="0" step="5"></label>
+    <label>Lot width (ft)<input type="number" id="hsLotW" value="80" min="0" step="5"></label>
+    <label>Front setback (ft)<input type="number" id="hsSetF" value="25" min="0" step="1"></label>
+  </div>
+  <h3 style="margin:14px 0 6px;">Site Plan (house on the lot)</h3>
+  <canvas id="hsSite" width="760" height="430"></canvas>
+  <h3 style="margin:14px 0 6px;">Foundation Plan</h3>
+  <canvas id="hsFound" width="760" height="380"></canvas>
+  <h3 style="margin:14px 0 6px;">Building Section (cut through the house)</h3>
+  <canvas id="hsSect" width="760" height="400"></canvas>
   <div class="answer" id="hsOut"></div>
   <button id="hsGen" style="margin-top:16px; background:var(--accent2); color:#10130f; border:none; border-radius:10px; padding:16px 24px; font-size:17px; font-weight:800; cursor:pointer; width:100%;">📋 GENERATE HOUSE BLUEPRINT PACKET</button>
   <div id="hsPacket" style="display:none; margin-top:18px; background:#f5f2ea; color:#191b1f; border-radius:12px; padding:22px;"></div>
   <div class="note">Rollup assumptions: slab-on-grade with a perimeter footing, studs at 16 in o.c., interior partitions estimated from the footprint, openings at 15 sq ft a window and 21 a door. Every line is a planning takeoff — the individual tools in this app refine each one.</div>
 </section>
+
+<section class="tool">
+  <h2>Blueprint Studio — Landscaping</h2>
+  <p class="sub">Lay out the whole lot: house, driveway, patio, beds and fence on one plan — with the full materials list. The yard half of the blueprint.</p>
+  <div class="row">
+    <label>Lot length (ft)<input type="number" id="lsLotL" value="120" min="0" step="5"></label>
+    <label>Lot width (ft)<input type="number" id="lsLotW" value="80" min="0" step="5"></label>
+    <label>House length (ft)<input type="number" id="lsHL" value="40" min="0" step="2"></label>
+    <label>House width (ft)<input type="number" id="lsHW" value="28" min="0" step="2"></label>
+    <label>Driveway width (ft)<input type="number" id="lsDriveW" value="12" min="0" step="1"></label>
+    <label>Patio length (ft)<input type="number" id="lsPatioL" value="16" min="0" step="1"></label>
+    <label>Patio width (ft)<input type="number" id="lsPatioW" value="12" min="0" step="1"></label>
+    <label>Bed width along the house (ft)<input type="number" id="lsBedW" value="4" min="0" step="0.5"></label>
+    <label>Perimeter fence
+      <select id="lsFence"><option value="yes">Yes — include it</option><option value="no">No fence</option></select>
+    </label>
+  </div>
+  <h3 style="margin:14px 0 6px;">Lot Plan (top view)</h3>
+  <canvas id="lsPlan" width="760" height="460"></canvas>
+  <div class="answer" id="lsOut"></div>
+  <button id="lsGen" style="margin-top:16px; background:var(--accent2); color:#10130f; border:none; border-radius:10px; padding:16px 24px; font-size:17px; font-weight:800; cursor:pointer; width:100%;">📋 GENERATE LANDSCAPING PACKET</button>
+  <div id="lsPacket" style="display:none; margin-top:18px; background:#f5f2ea; color:#191b1f; border-radius:12px; padding:22px;"></div>
+  <div class="note">House sits centered side-to-side with a 25 ft front setback; driveway runs up the left side to the house; patio sits behind it; beds hug the front and back walls. Sod is what's left over — the plan does the subtraction for you.</div>
+</section>
+
 
 </div>
 
@@ -1646,7 +1854,7 @@ function house(){
   c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
   c.fillText(d.roof+' roof · slope length '+d.slopeLen.toFixed(1)+' ft · '+d.roofArea.toFixed(0)+' sq ft', 380, y+h+30);
 }
-['hsL','hsW','hsStories','hsCeil','hsPitch','hsRoof','hsWin','hsDoor'].forEach(id=>$(id).addEventListener('input',house)); house();
+['hsL','hsW','hsStories','hsCeil','hsPitch','hsRoof','hsWin','hsDoor','hsLotL','hsLotW','hsSetF'].forEach(id=>$(id).addEventListener('input',()=>{house(); if(window.__hsSheets) __hsSheets();})); house();
 
 function generateHousePacket(){
   const d=hsCalc();
@@ -1662,6 +1870,9 @@ function generateHousePacket(){
    `<h3 style="margin:14px 0 4px;">Left End Elevation</h3><img src="${img('hsEndL')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
    `<h3 style="margin:14px 0 4px;">Right End Elevation</h3><img src="${img('hsEndR')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
    `<h3 style="margin:14px 0 4px;">Roof Plan</h3><img src="${img('hsRoof')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:14px 0 4px;">Site Plan</h3><img src="${img('hsSite')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:14px 0 4px;">Foundation Plan</h3><img src="${img('hsFound')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:14px 0 4px;">Building Section</h3><img src="${img('hsSect')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
    `<h3 style="margin:16px 0 6px;">Whole-House Materials List</h3>`+
    `<table style="width:100%; border-collapse:collapse; font-size:15px;">`+
    d.rows.map(r=>`<tr><td style="padding:7px 8px; border-bottom:1px solid #ccc;">${r[0]}</td><td style="padding:7px 8px; border-bottom:1px solid #ccc; text-align:right; font-weight:700;">${r[1]}</td></tr>`).join('')+
@@ -1672,6 +1883,278 @@ function generateHousePacket(){
   $('hsPacket').scrollIntoView({behavior:'smooth'});
 }
 $('hsGen').addEventListener('click',generateHousePacket);
+</script>
+
+<script>
+/* ===== v11: HOUSE SHEETS, LANDSCAPING STUDIO, TIER 2, MEP, BUDGET ===== */
+function hsSheets(){
+  const d=hsCalc(); if(!d.L||!d.W) return;
+  const lotL=num('hsLotL')||120, lotW=num('hsLotW')||80, setF=num('hsSetF');
+  /* SITE PLAN */
+  let c=ctx('hsSite'); clear(c,760,430);
+  let s=Math.min(660/lotL,300/lotW), w=lotL*s, h=lotW*s, x=(760-w)/2, y=30;
+  c.strokeStyle='#a8a49a'; c.lineWidth=2; c.strokeRect(x,y,w,h);
+  c.setLineDash([6,5]); c.strokeStyle='rgba(232,163,61,.6)';
+  const si=10*s, sf2=setF*s, sr=25*s;
+  c.strokeRect(x+si,y+sr,w-2*si,h-sr-sf2); c.setLineDash([]);
+  const hw=d.L*s, hh=d.W*s, hx=x+(w-hw)/2, hy=y+h-sf2-hh;
+  c.fillStyle='rgba(232,163,61,.15)'; c.fillRect(hx,hy,hw,hh);
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(hx,hy,hw,hh);
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('HOUSE '+d.L+'×'+d.W, hx+hw/2, hy+hh/2+5);
+  c.font='13px system-ui'; c.fillStyle='#a8a49a';
+  c.fillText('dashed = buildable area inside setbacks (front '+setF+' ft · sides 10 ft · rear 25 ft — verify yours)', 380, y+h+26);
+  c.fillStyle='#f2f0eb'; c.font='bold 16px system-ui';
+  c.fillText('— STREET —', 380, y+h+52);
+  c.fillText('N ↑', x+w-16, y-10);
+  /* FOUNDATION PLAN */
+  c=ctx('hsFound'); clear(c,760,380);
+  s=Math.min(620/d.L,270/d.W); w=d.L*s; h=d.W*s; x=(760-w)/2; y=36;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.strokeStyle='rgba(232,163,61,.55)'; c.lineWidth=2; c.strokeRect(x+9,y+9,w-18,h-18);
+  c.strokeStyle='rgba(168,164,154,.25)'; c.lineWidth=1;
+  for(let px=x+14; px<x+w-10; px+=18){ c.beginPath(); c.moveTo(px,y+h-9); c.lineTo(px+10,y+9); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('outer line = footing edge (16 in wide) · inner line = 8 in wall · slab inside', 380, y+h+28);
+  c.fillText(d.L+' ft', x+w/2, y-14);
+  /* BUILDING SECTION */
+  c=ctx('hsSect'); clear(c,760,400);
+  const gy=320, sc=Math.min(420/d.W, 210/(d.wallH+d.rise)), wPx=d.W*sc, x0=(760-wPx)/2;
+  const wallPx=d.wallH*sc, risePx=d.rise*sc;
+  c.strokeStyle='#a8a49a'; c.lineWidth=2; c.beginPath(); c.moveTo(40,gy); c.lineTo(720,gy); c.stroke();
+  c.fillStyle='#8a6844'; c.fillRect(x0+wPx/2-34, gy, 68, 30);
+  c.strokeStyle='#e8a33d'; c.lineWidth=3;
+  c.beginPath(); c.moveTo(x0,gy); c.lineTo(x0,gy-wallPx); c.lineTo(x0+wPx,gy-wallPx); c.lineTo(x0+wPx,gy); c.stroke();
+  c.beginPath(); c.moveTo(x0,gy-4); c.lineTo(x0+wPx,gy-4); c.stroke();
+  if(d.roof==='gable'){ c.beginPath(); c.moveTo(x0-12,gy-wallPx); c.lineTo(x0+wPx/2,gy-wallPx-risePx); c.lineTo(x0+wPx+12,gy-wallPx); c.stroke(); }
+  else { c.beginPath(); c.moveTo(x0-12,gy-wallPx); c.lineTo(x0+wPx*0.2,gy-wallPx-risePx); c.lineTo(x0+wPx*0.8,gy-wallPx-risePx); c.lineTo(x0+wPx+12,gy-wallPx); c.stroke(); }
+  c.strokeStyle='rgba(232,163,61,.4)'; c.lineWidth=1;
+  for(let st=1; st<d.stories; st++){ const ly=gy-(d.ceilH*sc)*st; c.beginPath(); c.moveTo(x0,ly); c.lineTo(x0+wPx,ly); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 14px system-ui'; c.textAlign='left';
+  c.fillText('ridge ≈ '+(d.wallH+d.rise).toFixed(1)+' ft', x0+wPx+18, gy-wallPx-risePx+4);
+  c.fillText('walls '+d.wallH+' ft', x0+wPx+18, gy-wallPx/2);
+  c.fillText('slab 4 in on grade', x0+wPx+18, gy-2);
+  c.fillText('footing — bottom below frost (42 in in Michigan)', x0+wPx+18, gy+22);
+  c.textAlign='center'; c.fillText('cut through the '+d.W+' ft width', 380, 386);
+}
+window.__hsSheets=hsSheets; hsSheets();
+
+/* LANDSCAPING STUDIO */
+function lsCalc(){
+  const lotL=num('lsLotL'),lotW=num('lsLotW'),HL=num('lsHL'),HW=num('lsHW'),driveW=num('lsDriveW'),pL=num('lsPatioL'),pW=num('lsPatioW'),bedW=num('lsBedW'),fence=$('lsFence').value;
+  const lotA=lotL*lotW, houseA=HL*HW, driveLen=Math.max(0,lotW-25-HW), driveA=driveW*driveLen, patioA=pL*pW, bedA=HL*bedW*2;
+  const sodA=Math.max(0,lotA-houseA-driveA-patioA-bedA);
+  const mulchYd=bedA*(3/12)/27, gravYd=driveA*(4/12)/27*1.10, gravTons=gravYd*1.35;
+  const baseYd=patioA*(4/12)/27*1.05, sandYd=patioA*(1/12)/27;
+  const P=2*(lotL+lotW), sections=Math.ceil(P/8), posts=sections+1;
+  const rows=[
+   ['Sod / seed area', Math.ceil(sodA*1.05).toLocaleString()+' sq ft'],
+   ['Mulch for beds (3 in deep)', mulchYd.toFixed(1)+' cu yd'],
+   ['Driveway gravel (4 in)', gravYd.toFixed(1)+' cu yd ≈ '+gravTons.toFixed(1)+' tons'],
+   ['Patio pavers', Math.ceil(patioA*1.05).toLocaleString()+' sq ft'],
+   ['Patio base gravel + sand bed', baseYd.toFixed(1)+' cu yd base · '+sandYd.toFixed(1)+' cu yd sand'],
+   ['Bed edging', (2*(HL+2*bedW)).toFixed(0)+' lin ft']
+  ];
+  if(fence==='yes') rows.push(['Perimeter fence', posts+' posts · '+sections+' panels/sections · '+(posts*2)+' bags post concrete']);
+  return {lotL,lotW,HL,HW,driveW,pL,pW,bedW,fence,lotA,houseA,driveLen,driveA,patioA,bedA,sodA,rows};
+}
+function landscaping(){
+  const d=lsCalc();
+  if(!d.lotL||!d.lotW){$('lsOut').textContent='Enter the lot size.';return;}
+  $('lsOut').innerHTML=`<b>Lot plan — ${d.lotL}×${d.lotW} ft lot, ${d.HL}×${d.HW} house:</b><br>`+d.rows.map(r=>'• '+r[0]+': <span class="alt"><b>'+r[1]+'</b></span>').join('<br>');
+  const c=ctx('lsPlan'); clear(c,760,460);
+  const s=Math.min(680/d.lotL,370/d.lotW), w=d.lotL*s, h=d.lotW*s, x=(760-w)/2, y=26;
+  c.fillStyle='rgba(76,175,125,.10)'; c.fillRect(x,y,w,h);
+  c.strokeStyle='#a8a49a'; c.lineWidth=2; c.strokeRect(x,y,w,h);
+  const hw=d.HL*s, hh=d.HW*s, hx=x+(w-hw)/2, hbot=y+h-25*s, hy=hbot-hh;
+  const bw=d.bedW*s;
+  c.fillStyle='rgba(138,104,68,.55)'; c.fillRect(hx,hy-bw,hw,bw); c.fillRect(hx,hbot,hw,bw);
+  const pw=d.pL*s, ph=d.pW*s;
+  c.fillStyle='rgba(232,163,61,.30)'; c.fillRect(hx+(hw-pw)/2, hy-ph, pw, ph);
+  c.strokeStyle='#e8a33d'; c.lineWidth=2; c.strokeRect(hx+(hw-pw)/2, hy-ph, pw, ph);
+  const dw=d.driveW*s, dx=x+5*s;
+  c.fillStyle='rgba(168,164,154,.35)'; c.fillRect(dx,hy+hh,dw,h-(25*s)-hh+ (y+h-(hy+hh)) - (h-(25*s)-hh) + (hbot-(hy+hh))*0 );
+  c.fillRect(dx,hy+hh,dw, (y+h)-(hy+hh));
+  c.fillStyle='rgba(232,163,61,.18)'; c.fillRect(hx,hy,hw,hh);
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(hx,hy,hw,hh);
+  if(d.fence==='yes'){ c.setLineDash([7,5]); c.strokeStyle='#f2f0eb'; c.lineWidth=2; c.strokeRect(x+3,y+3,w-6,h-6); c.setLineDash([]); }
+  c.fillStyle='#f2f0eb'; c.font='bold 14px system-ui'; c.textAlign='center';
+  c.fillText('HOUSE', hx+hw/2, hy+hh/2+5);
+  c.font='12.5px system-ui'; c.fillStyle='#d8d4c8';
+  c.fillText('PATIO', hx+hw/2, hy-ph/2+4);
+  c.save(); c.translate(dx+dw/2, (hy+hh+y+h)/2); c.rotate(-Math.PI/2); c.fillText('DRIVEWAY', 0, 4); c.restore();
+  c.fillStyle='#a8a49a'; c.font='13px system-ui';
+  c.fillText('brown = beds · grey = driveway · dashed = fence · green = lawn ('+Math.round(d.sodA).toLocaleString()+' sq ft of sod)', 380, y+h+24);
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.fillText('— STREET —', 380, y+h+46);
+}
+['lsLotL','lsLotW','lsHL','lsHW','lsDriveW','lsPatioL','lsPatioW','lsBedW','lsFence'].forEach(id=>$(id).addEventListener('input',landscaping)); landscaping();
+function generateLsPacket(){
+  const d=lsCalc();
+  if(!d.lotL||!d.lotW){ alert('Enter the lot size first.'); return; }
+  const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  $('lsPacket').innerHTML=
+   `<h2 style="font-size:24px; margin-bottom:2px;">LANDSCAPING PACKET — ${d.lotL}×${d.lotW} Lot</h2>`+
+   `<div style="color:#555; font-size:13.5px; margin-bottom:14px;">House ${d.HL}×${d.HW} · Driveway ${d.driveW} ft wide · Patio ${d.pL}×${d.pW} · Generated ${today} with My Mastermind.</div>`+
+   `<h3 style="margin:12px 0 4px;">Lot Plan</h3><img src="${$('lsPlan').toDataURL('image/png')}" style="width:100%; border:1px solid #bbb; border-radius:6px; background:#14161a;">`+
+   `<h3 style="margin:16px 0 6px;">Materials List</h3><table style="width:100%; border-collapse:collapse; font-size:15px;">`+
+   d.rows.map(r=>`<tr><td style="padding:7px 8px; border-bottom:1px solid #ccc;">${r[0]}</td><td style="padding:7px 8px; border-bottom:1px solid #ccc; text-align:right; font-weight:700;">${r[1]}</td></tr>`).join('')+
+   `</table><div style="color:#555; font-size:12.5px; margin-top:12px;">Planning takeoff — call before you dig (811), and check local fence and setback rules. My Mastermind · a Mark Richard Sessions project.</div>`+
+   `<button onclick="window.print()" style="margin-top:16px; background:#191b1f; color:#f5f2ea; border:none; border-radius:10px; padding:14px 22px; font-size:16px; font-weight:700; cursor:pointer;">🖨️ Print / Save Packet as PDF</button>`;
+  $('lsPacket').style.display='block'; $('lsPacket').scrollIntoView({behavior:'smooth'});
+}
+$('lsGen').addEventListener('click',generateLsPacket);
+
+/* TIER 2 TOOLS */
+function blockwall(){
+  const L=num('blL'),H=num('blH'),fill=parseFloat($('blFill').value);
+  const c=ctx('blCanvas'); clear(c,760,280);
+  if(!L||!H){$('blOut').textContent='Enter the wall size.';return;}
+  const area=L*H, blocks=Math.ceil(area*1.125*1.05), mortar=Math.ceil(blocks/35), grout=(area*fill/100);
+  $('blOut').innerHTML=`Wall area <b>${area.toFixed(0)} sq ft</b><br>• Blocks: <span class="alt"><b>${blocks}</b></span> (8×8×16, with breakage)<br>• Mortar: <span class="alt"><b>${mortar} bags</b></span> of 80 lb premix<br>`+
+   (fill?`• Grout for cores: <span class="alt"><b>${grout.toFixed(1)} cu yd</b></span>`:`• No grout fill figured`);
+  const s=Math.min(620/L,170/H), w=L*s, h=H*s, x=(760-w)/2, y=200-h;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.strokeStyle='rgba(232,163,61,.35)'; c.lineWidth=1;
+  const bh=(8/12)*s, bl2=(16/12)*s;
+  for(let py=y+bh; py<y+h-2; py+=bh){ c.beginPath(); c.moveTo(x,py); c.lineTo(x+w,py); c.stroke(); }
+  for(let px=x+bl2; px<x+w-2; px+=bl2){ c.beginPath(); c.moveTo(px,y); c.lineTo(px,y+h); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('running bond — courses at 8 in, joints staggered', 380, 240);
+}
+['blL','blH','blFill'].forEach(id=>$(id).addEventListener('input',blockwall)); blockwall();
+
+function rebar(){
+  const L=num('rbL'),W=num('rbW'),sp=parseFloat($('rbSpace').value),bw=parseFloat($('rbSize').value);
+  const c=ctx('rbCanvas'); clear(c,760,300);
+  if(!L||!W){$('rbOut').textContent='Enter the slab size.';return;}
+  const c1=Math.floor(W/(sp/12))+1, c2=Math.floor(L/(sp/12))+1, LF=c1*L+c2*W;
+  const sticks=Math.ceil(LF*1.05/20), lbs=Math.round(LF*bw);
+  $('rbOut').innerHTML=`Bars: <span class="alt"><b>${c1+c2}</b></span> total (${c1} one way, ${c2} the other) at ${sp} in o.c.<br>• Total bar: <span class="alt"><b>${LF.toFixed(0)} lin ft</b></span> ≈ <span class="alt"><b>${sticks} sticks</b></span> at 20 ft (laps figured)<br>• Weight: about <span class="alt"><b>${lbs} lb</b></span> — matters for the truck, not just the count`;
+  const s=Math.min(600/L,200/W), w=L*s, h=W*s, x=(760-w)/2, y=30;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.strokeStyle='rgba(126,200,227,.5)'; c.lineWidth=1.5;
+  for(let px=x+(sp/12)*s; px<x+w-2; px+=(sp/12)*s){ c.beginPath(); c.moveTo(px,y); c.lineTo(px,y+h); c.stroke(); }
+  for(let py=y+(sp/12)*s; py<y+h-2; py+=(sp/12)*s){ c.beginPath(); c.moveTo(x,py); c.lineTo(x+w,py); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText('grid at '+sp+' in both ways · keep 3 in clear of the edges', 380, y+h+28);
+}
+['rbL','rbW','rbSpace','rbSize'].forEach(id=>$(id).addEventListener('input',rebar)); rebar();
+
+function metalroof(){
+  const L=num('mrL'),W=num('mrW'),pitch=num('mrPitch'),oh=num('mrOH')/12;
+  const c=ctx('mrCanvas'); clear(c,760,280);
+  if(!L||!W){$('mrOut').textContent='Enter the building size.';return;}
+  const sf=Math.sqrt(1+(pitch/12)*(pitch/12)), slopeLen=(W/2+oh)*sf, area=(L+2*oh)*slopeLen*2;
+  const perSide=Math.ceil((L+2*oh)/3), panels=perSide*2, screws=Math.ceil(area*0.8);
+  const trim=2*(L+2*oh)+4*slopeLen, under=Math.max(1,Math.ceil(area/1000));
+  $('mrOut').innerHTML=`Panels: <span class="alt"><b>${panels}</b></span> (${perSide} per side), cut to <span class="alt"><b>${slopeLen.toFixed(1)} ft</b></span> · Roof area ${area.toFixed(0)} sq ft<br>`+
+   `• Screws: about <span class="alt"><b>${screws.toLocaleString()}</b></span> · Trim (ridge, rake, eave): <span class="alt"><b>${trim.toFixed(0)} lin ft</b></span><br>• Underlayment: <span class="alt"><b>${under} rolls</b></span> · Closure strips: <b>${(perSide*4)} pieces</b> (top + bottom, both sides)`;
+  const bx=110,by=220,bw=420,bh=Math.min(150,(pitch/12)*420*0.8);
+  c.strokeStyle='#e8a33d'; c.lineWidth=3;
+  c.beginPath(); c.moveTo(bx,by); c.lineTo(bx+bw/2,by-bh); c.lineTo(bx+bw,by); c.stroke();
+  c.strokeStyle='rgba(232,163,61,.4)'; c.lineWidth=1;
+  for(let px=bx+30; px<bx+bw; px+=30){ c.beginPath(); c.moveTo(px,by); c.lineTo(bx+bw/2 + (px-(bx+bw/2))*0.4, by-bh*Math.abs(px-(bx+bw/2))/(bw/2) *0 + (by-bh) + (Math.abs(px-(bx+bw/2))/(bw/2))*bh - bh + bh); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText(pitch+'/12 · panels '+slopeLen.toFixed(1)+' ft long · '+panels+' total', 380, 258);
+}
+['mrL','mrW','mrPitch','mrOH'].forEach(id=>$(id).addEventListener('input',metalroof)); metalroof();
+
+function gutters(){
+  const L=num('gtL'),sides=parseFloat($('gtSides').value);
+  const c=ctx('gtCanvas'); clear(c,760,240);
+  if(!L){$('gtOut').textContent='Enter the eave length.';return;}
+  const LF=L*sides, sections=Math.ceil(LF/10), spouts=Math.max(1,Math.round(L/35))*sides;
+  const elbows=spouts*3, hangers=Math.ceil(LF/2), caps=sides*2;
+  $('gtOut').innerHTML=`Gutter: <span class="alt"><b>${LF} lin ft</b></span> = <span class="alt"><b>${sections} sections</b></span> at 10 ft<br>• Downspouts: <span class="alt"><b>${spouts}</b></span> · Elbows: <span class="alt"><b>${elbows}</b></span> · Splash blocks: <b>${spouts}</b><br>• Hangers: <span class="alt"><b>${hangers}</b></span> (every 2 ft) · End caps: <b>${caps}</b> · Sealant: <b>${Math.ceil(sections/6)} tubes</b>`;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3;
+  c.strokeRect(130,70,500,26);
+  c.strokeStyle='#7ec8e3'; c.lineWidth=5;
+  for(let i=0;i<spouts;i++){ const px=160+i*(440/Math.max(1,spouts-1||1)); c.beginPath(); c.moveTo(px,96); c.lineTo(px,170); c.stroke(); }
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText(LF+' ft of gutter · '+spouts+' downspouts', 380, 216);
+}
+['gtL','gtSides'].forEach(id=>$(id).addEventListener('input',gutters)); gutters();
+
+function driveway(){
+  const L=num('dvL'),W=num('dvW'),mat=$('dvMat').value;
+  const c=ctx('dvCanvas'); clear(c,760,260);
+  if(!L||!W){$('dvOut').textContent='Enter the driveway size.';return;}
+  const area=L*W; let out='';
+  if(mat==='gravel'){ const yd=area*(4/12)/27*1.10; out=`Gravel: <span class="alt"><b>${yd.toFixed(1)} cu yd</b></span> ≈ <span class="alt"><b>${(yd*1.35).toFixed(1)} tons</b></span> at 4 in deep`; }
+  if(mat==='concrete'){ const yd=area*(4/12)/27*1.10; out=`Concrete: <span class="alt"><b>${yd.toFixed(1)} cu yd</b></span> at 4 in · Forms: <b>${2*(L+W)} lin ft</b> of 2×4 · Mesh/rebar grid: see the Rebar tool at 18 in`; }
+  if(mat==='asphalt'){ const tons=area*2*110/2000; out=`Asphalt: <span class="alt"><b>${tons.toFixed(1)} tons</b></span> at 2 in compacted · Plus base gravel underneath (use the gravel math at 4–6 in if the base isn't in)`; }
+  $('dvOut').innerHTML=`Driveway area <b>${area.toLocaleString()} sq ft</b><br>• ${out}`;
+  const s=Math.min(620/L,150/W), w=L*s, h=W*s, x=(760-w)/2, y=36;
+  c.strokeStyle='#e8a33d'; c.lineWidth=3; c.strokeRect(x,y,w,h);
+  c.fillStyle='rgba(168,164,154,.25)'; c.fillRect(x,y,w,h);
+  c.fillStyle='#f2f0eb'; c.font='bold 15px system-ui'; c.textAlign='center';
+  c.fillText(L+' × '+W+' ft · '+area.toLocaleString()+' sq ft', 380, y+h+28);
+}
+['dvL','dvW','dvMat'].forEach(id=>$(id).addEventListener('input',driveway)); driveway();
+
+/* MEP */
+function electrical(){
+  const sq=num('elSq'), rg=parseFloat($('elRange').value), dr=parseFloat($('elDryer').value), wh=parseFloat($('elWH').value), ac=parseFloat($('elAC').value), ex=num('elExtra');
+  if(!sq){$('elOut').textContent='Enter the house size.';return;}
+  const gen=sq*3+4500, genD=Math.min(gen,10000)+Math.max(0,gen-10000)*0.4;
+  const apps=[rg,dr,wh,ex].filter(v=>v>0), appSum=apps.reduce((a,b)=>a+b,0), appD=apps.length>=4? appSum*0.75 : appSum;
+  const total=genD+appD+ac, amps=total/240;
+  const sizes=[100,125,150,200,225,400], panel=sizes.find(z=>z>=amps)||400;
+  const circuits=Math.ceil((sq*3)/1440)+(rg?1:0)+(dr?1:0)+(wh?1:0)+(ac?2:0)+2;
+  $('elOut').innerHTML=`Connected load ≈ <b>${Math.round(total).toLocaleString()} VA</b> → <span class="alt"><b>${amps.toFixed(0)} amps</b></span> of demand<br>`+
+   `• Service / panel: <span class="alt"><b>${panel} amp</b></span> panel is the planning answer${amps>110&&panel<200?' — most builders round to 200 for EV and hot-tub headroom':''}<br>`+
+   `• Branch circuits: roughly <span class="alt"><b>${circuits}</b></span> to lay out (general + dedicated) · General lighting load: ${Math.round(genD).toLocaleString()} VA after demand · Appliances: ${Math.round(appD).toLocaleString()} VA`;
+}
+['elSq','elRange','elDryer','elWH','elAC','elExtra'].forEach(id=>$(id).addEventListener('input',electrical)); electrical();
+
+function plumbing(){
+  const wc=num('plWC'),tub=num('plTub'),lav=num('plLav'),kit=num('plKit'),dw=num('plDW'),cw=num('plCW');
+  const dfu=wc*3+tub*2+lav*1+kit*2+dw*2+cw*2, wsfu=wc*3+tub*4+lav*1+kit*2+dw*2+cw*4;
+  const drain= dfu<=20?'3 in': dfu<=160?'4 in': dfu<=600?'5 in':'6 in';
+  const svc= wsfu<=12?'¾ in': wsfu<=40?'1 in': wsfu<=90?'1¼ in':'1½ in or larger';
+  $('plOut').innerHTML=`Drainage load: <b>${dfu} DFU</b> → building drain <span class="alt"><b>${drain}</b></span> (planning read)<br>`+
+   `• Water load: <b>${wsfu} WSFU</b> → water service <span class="alt"><b>${svc}</b></span><br>`+
+   `• Branch drains: toilet 3 in · tub/shower 2 in · lav 1½ in · kitchen 2 in · washer 2 in with a standpipe`;
+}
+['plWC','plTub','plLav','plKit','plDW','plCW'].forEach(id=>$(id).addEventListener('input',plumbing)); plumbing();
+
+function hvac(){
+  const sq=num('hvSq'),ceilH=num('hvCeil')||8, parts=$('hvZone').value.split(','), hf=parseFloat(parts[0]), cpt=parseFloat(parts[1]), ins=parseFloat($('hvIns').value);
+  if(!sq){$('hvOut').textContent='Enter the house size.';return;}
+  const adj=(ceilH/8)*ins, heat=sq*hf*adj, tonsRaw=(sq/cpt)*adj, tons=Math.max(1.5,Math.round(tonsRaw*2)/2);
+  const furn=[40000,60000,80000,100000,120000].find(z=>z>=heat)||120000;
+  $('hvOut').innerHTML=`Heating load ≈ <b>${Math.round(heat).toLocaleString()} BTU/hr</b> → furnace <span class="alt"><b>${furn.toLocaleString()} BTU</b></span> class (at 96% AFUE that's ~${Math.round(furn*0.96/1000)}k delivered)<br>`+
+   `• Cooling: <span class="alt"><b>${tons} tons</b></span> AC (≈ ${Math.round(tons*12000).toLocaleString()} BTU) · Airflow ≈ <span class="alt"><b>${Math.round(tons*400)} CFM</b></span><br>`+
+   `• If the number lands between sizes, the smaller unit usually serves better — long runs beat short blasts`;
+}
+['hvSq','hvCeil','hvZone','hvIns'].forEach(id=>$(id).addEventListener('input',hvac)); hvac();
+
+function septic(){
+  const br=parseFloat($('seBR').value), rate=parseFloat($('seSoil').value);
+  const tank={1:1000,2:1000,3:1000,4:1200,5:1500,6:1750}[br], flow=br*150;
+  const fieldA=flow/rate, trench=Math.ceil(fieldA/3);
+  $('seOut').innerHTML=`Design flow: <b>${flow} gal/day</b> (${br} bedrooms)<br>• Tank: <span class="alt"><b>${tank.toLocaleString()} gallons</b></span> (typical minimums by bedroom count)<br>`+
+   `• Drain field: <span class="alt"><b>${Math.round(fieldA).toLocaleString()} sq ft</b></span> of trench bottom ≈ <span class="alt"><b>${trench} lin ft</b></span> of 3 ft wide trench`;
+}
+['seBR','seSoil'].forEach(id=>$(id).addEventListener('input',septic)); septic();
+
+function budget(){
+  const sq=num('bgSq'), rate=parseFloat($('bgLvl').value);
+  const c=ctx('bgCanvas'); clear(c,760,430);
+  if(!sq){$('bgOut').textContent='Enter the house size.';return;}
+  const total=sq*rate, phases=[['Site prep & excavation',3],['Foundation',9],['Framing & structure',19],['Roofing',5],['Exterior finishes',6],['Windows & doors',6],['Plumbing',6],['Electrical',5],['HVAC',6],['Insulation',2],['Drywall',5],['Interior finishes (floors, cabinets, trim, paint)',20],['Kitchen & bath fixtures',6],['Permits & fees',2]];
+  const money=n=>'$'+Math.round(n).toLocaleString();
+  $('bgOut').innerHTML=`Build total ≈ <span class="alt"><b>${money(total)}</b></span> at $${rate}/sq ft (range ${money(total*0.85)} – ${money(total*1.15)})<br>`+
+   phases.map(p=>'• '+p[0]+': <b>'+money(total*p[1]/100)+'</b>').join('<br>')+
+   `<br>• Contingency (10%, hold it apart): <span class="alt"><b>${money(total*0.10)}</b></span>`;
+  const maxP=20; let yy=26;
+  c.font='13.5px system-ui'; c.textAlign='left';
+  phases.forEach(p=>{ const bw=(p[1]/maxP)*330;
+    c.fillStyle='#a8a49a'; c.fillText(p[0].length>30? p[0].slice(0,30)+'…' : p[0], 16, yy+13);
+    c.fillStyle='#e8a33d'; c.fillRect(300,yy,bw,15);
+    c.fillStyle='#f2f0eb'; c.fillText(money(total*p[1]/100), 308+bw, yy+13); yy+=29; });
+}
+['bgSq','bgLvl'].forEach(id=>$(id).addEventListener('input',budget)); budget();
 </script>
 
 <script>
