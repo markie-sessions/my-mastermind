@@ -74,6 +74,7 @@
 <button data-t="budget">💰 Budget</button>
 <button data-t="quotecheck">✅ Quote Check</button>
 <button data-t="basket" id="bkNav">🧺 Project Basket</button>
+  <button data-t="bid">💼 Bid &amp; Pro</button>
 </nav>
 
 <!-- ============ CONCRETE ============ -->
@@ -904,6 +905,83 @@
     <label>Unit (bags, sheets, boxes…)<input type="text" id="scUnit" value="bags" style="width:100%; background:var(--card2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:10px; font-size:16px;"></label>
   </div>
   <div class="answer" id="scOut"></div>
+</section>
+</div>
+
+<!-- ============ BID & PRO ============ -->
+<div class="trade" id="trade-bid">
+<section class="tool">
+  <h2>Labor &amp; Bid Calculator</h2>
+  <p class="sub">Materials are only half a quote. This turns a quantity into man-hours, a loaded labor cost, and a bid price with your overhead &amp; profit on top — the math that decides whether a job makes money or just makes work.</p>
+  <div class="row">
+    <label>Job type
+      <select id="bidJob">
+        <option value="2.3,square">Roofing — tear-off + install (per square)</option>
+        <option value="1.5,square">Roofing — install only (per square)</option>
+        <option value="1.1,sheet">Drywall — hang &amp; finish (per 4×8 sheet)</option>
+        <option value="0.35,lin ft">Wall framing (per lin ft of wall)</option>
+        <option value="0.05,sq ft">Concrete flatwork (per sq ft)</option>
+        <option value="0.3,sq ft">Deck build (per sq ft)</option>
+        <option value="1.2,square">Vinyl siding (per square)</option>
+        <option value="0.25,lin ft">Fence build (per lin ft)</option>
+        <option value="0.06,sq ft">LVP / laminate flooring (per sq ft)</option>
+        <option value="0.18,sq ft">Tile setting (per sq ft)</option>
+        <option value="0.025,sq ft">Painting — 2 coats (per sq ft of wall)</option>
+      </select></label>
+    <label>Quantity<input type="number" id="bidQty" value="20" min="0" step="any"></label>
+    <label>Crew size<input type="number" id="bidCrew" value="3" min="1" step="1"></label>
+    <label>Base wage ($/hr)<input type="number" id="bidWage" value="25" min="0" step="any"></label>
+    <label>Burden — comp, taxes, insurance (%)<input type="number" id="bidBurden" value="40" min="0" step="any"></label>
+    <label>Overhead + profit markup (%)<input type="number" id="bidMarkup" value="20" min="0" step="any"></label>
+    <label>Materials cost ($)<input type="number" id="bidMat" value="4000" min="0" step="any"></label>
+  </div>
+  <button id="bidUseBasket" style="background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 14px; font-size:14px; font-weight:700; cursor:pointer;">🧺 Use my Basket total as the materials cost</button>
+  <div class="answer" id="bidOut"></div>
+  <div class="note">Production rates are planning figures from trade practice — a good crew beats them, a green crew won't. Calibrate against your last three jobs and this becomes YOUR rate book. Burden (workers' comp, payroll taxes, insurance) typically adds 35–55% on top of the base wage.</div>
+</section>
+
+<section class="tool">
+  <h2>Short-Load &amp; Pack Helper</h2>
+  <p class="sub">The supply yard charges for how they sell it, not how you need it. Check the load before you call: short-load fees, pallets, and lap waste live here.</p>
+  <div class="row">
+    <label>Material
+      <select id="pkMat">
+        <option value="readymix">Ready-mix concrete (cu yd)</option>
+        <option value="sod">Sod (sq ft)</option>
+        <option value="rebar">Rebar (total lin ft, 20 ft sticks)</option>
+        <option value="gravel">Gravel / stone (tons)</option>
+        <option value="bags">Bagged concrete (80 lb bags)</option>
+        <option value="shingles">Shingles (squares)</option>
+      </select></label>
+    <label>Quantity you need<input type="number" id="pkQty" value="7" min="0" step="any"></label>
+  </div>
+  <div class="answer" id="pkOut"></div>
+  <div class="note">Fees and pack sizes are typical US figures — yards vary. The point is knowing the question to ask before the truck is loaded, not after.</div>
+</section>
+
+<section class="tool">
+  <h2>Permit, Frost &amp; 811 Checklist</h2>
+  <p class="sub">Before you dig or order: the three things that stop jobs cold — footings above the frost line, a missing permit, and a buried line nobody located.</p>
+  <div class="row">
+    <label>Project
+      <select id="pmProj">
+        <option value="deck">Deck</option>
+        <option value="fence">Fence</option>
+        <option value="footing">Shed / barn footings</option>
+        <option value="dig">Excavation / trenching</option>
+        <option value="roof">Re-roof</option>
+      </select></label>
+    <label>Climate / frost zone
+      <select id="pmRegion">
+        <option value="48">Far north (MN, ND, northern New England)</option>
+        <option value="42" selected>North (MI, WI, NY, New England)</option>
+        <option value="30">Mid (OH, PA, IL, CO)</option>
+        <option value="18">South (TN, NC, OK)</option>
+        <option value="6">Deep south / Gulf (TX, FL, AZ)</option>
+      </select></label>
+  </div>
+  <div class="answer" id="pmOut"></div>
+  <div class="note">Planning checklist, not legal advice — frost depths and permit triggers are set by YOUR local code, and the building department's word is final. When in doubt, the call is free and cheaper than the fine.</div>
 </section>
 </div>
 
@@ -2237,6 +2315,51 @@ $('qcShare').addEventListener('click',()=>{
   else if(navigator.clipboard){ navigator.clipboard.writeText(body); $('qcShare').textContent='✅ Copied — paste it anywhere'; setTimeout(()=>$('qcShare').textContent='📤 Share this verdict',1800); }
 });
 
+/* ============ Bid & Pro ============ */
+function bidCalc(){
+  const [rate, unit] = $('bidJob').value.split(','), r=parseFloat(rate), q=num('bidQty'), crew=Math.max(1,num('bidCrew')), wage=num('bidWage'), burden=num('bidBurden')/100, markup=num('bidMarkup')/100, mat=num('bidMat');
+  const mh=q*r, loaded=wage*(1+burden), labor=mh*loaded, days=mh/(crew*8), sub=mat+labor, bid=sub*(1+markup);
+  $('bidOut').innerHTML=`<span class="big">Bid price: $${Math.round(bid).toLocaleString()}</span>
+  <span class="line">Labor: <b>${mh.toFixed(1)} man-hours</b> ≈ ${days.toFixed(1)} days for a crew of ${crew} · loaded rate $${loaded.toFixed(2)}/hr (wage + ${num('bidBurden')}% burden)</span>
+  <span class="line">Labor cost: <b>$${Math.round(labor).toLocaleString()}</b> · Materials: <b>$${Math.round(mat).toLocaleString()}</b> · Subtotal $${Math.round(sub).toLocaleString()} + ${num('bidMarkup')}% overhead &amp; profit</span>
+  <span class="line">That's <b>$${(bid/Math.max(q,0.01)).toFixed(2)} per ${unit}</b> all-in — compare it against what the last guy charged and what the market bears.</span>`;
+}
+function packCalc(){
+  const m=$('pkMat').value, q=num('pkQty'); let h='';
+  if(m==='readymix'){ const full=Math.floor(q/9), rem=q-full*9, trucks=Math.ceil(q/9);
+    h=`<span class="big">${trucks} truck${trucks>1?'s':''} at 9 cu yd</span><span class="line">${full===0?`One load of ${rem.toFixed(1)} cu yd`:`${full} full load${full!==1?'s':''}${rem>0?` + a final load of ${rem.toFixed(1)} cu yd`:''}`}.</span>`;
+    if(rem>0 && rem<4.5) h+=`<span class="line">⚠️ <b>Short-load warning:</b> that last load is under ~4.5 cu yd — most plants add a <b>$150–$250 short-load fee</b>. Options: bump the pour to fill the truck, batch this job with another, or price the fee into the bid on purpose.</span>`;
+    else h+=`<span class="line">No short-load trap — every truck is at or over the usual ~4.5 cu yd fee line.</span>`; }
+  if(m==='sod'){ const pallets=Math.ceil(q/450);
+    h=`<span class="big">${pallets} pallet${pallets>1?'s':''} of sod</span><span class="line">Figured at ~450 sq ft per pallet (most yards run 450–500). Order by the pallet — partial pallets often price worse per foot, and sod is perishable: it goes down the day it lands.</span>`; }
+  if(m==='rebar'){ const plain=Math.ceil(q/20), lapped=Math.ceil(q/18);
+    h=`<span class="big">${lapped} sticks of 20 ft (with laps)</span><span class="line">Straight cutting with no splices: ${plain} sticks. Continuous runs eat ~2 ft a stick in lap splices (24 in lap on #4 bar) — that's the ${lapped} number. Order the lapped figure for grids and footings.</span>`; }
+  if(m==='gravel'){ const loads=Math.ceil(q/14);
+    h=`<span class="big">${loads} dump load${loads>1?'s':''}</span><span class="line">Figured at ~14 tons per dump truck load. A half-load often costs nearly the delivery of a full one — if you're close, fill the truck and stockpile the extra.</span>`; }
+  if(m==='bags'){ const pallets=Math.ceil(q/42);
+    h=`<span class="big">${pallets} pallet${pallets>1?'s':''} of 80 lb bags</span><span class="line">42 bags to a pallet. Pallet pricing usually beats per-bag, and the yard forklift beats your back. Over ~40 bags, also price ready-mix — the crossover is closer than most people think.</span>`; }
+  if(m==='shingles'){ const bundles=Math.ceil(q*3);
+    h=`<span class="big">${bundles} bundles</span><span class="line">3 bundles per square. At 40+ bundles ask about pallet pricing and rooftop delivery — a boom truck putting them on the roof beats carrying them up a ladder all day.</span>`; }
+  $('pkOut').innerHTML=h;
+}
+function permitCalc(){
+  const p=$('pmProj').value, frost=parseInt($('pmRegion').value); const L=[];
+  if(p==='deck'||p==='fence'||p==='footing') L.push(`🧊 <b>Footings/post holes to ${frost} in deep</b> in your zone — the frost line. Shallower than that, freeze-thaw heave will lift the job.`);
+  if(p==='dig') L.push(`🧊 <b>Frost line in your zone: ${frost} in</b> — water lines bury below it; footings too.`);
+  if(p==='deck'){ L.push('📋 <b>Permit:</b> a deck over 30 in above grade — or attached to the house at any height — needs a permit in most towns.'); L.push('🛡️ <b>Guardrail:</b> over 30 in up means a 36 in rail with balusters a 4 in ball can\'t pass (the Deck tool already spaces them for it).'); }
+  if(p==='fence'){ L.push('📋 <b>Permit:</b> fences over 6 ft need one in many towns; some cap front-yard fences at 4 ft. Check before the posts are in.'); L.push('📐 <b>Property line:</b> build on YOUR side of it — a survey beats a neighbor dispute, and most towns want the finished face out.'); }
+  if(p==='footing'){ L.push('📋 <b>Permit:</b> sheds over ~120–200 sq ft (varies by town) and anything with a foundation usually need one; ag buildings are exempt in some counties, not all.'); }
+  if(p==='roof'){ L.push('📋 <b>Permit:</b> a straight tear-off and re-roof in the same material often needs none; new decking, structural changes, or a second layer usually trigger one — and many codes cap a roof at 2 layers total.'); }
+  if(p==='deck'||p==='fence'||p==='footing'||p==='dig') L.push('📞 <b>Call 811 at least 2–3 business days before you dig</b> — free, and the locates are only good for a limited window. Hand-dig within 18–24 in of any mark.');
+  if(p==='dig') L.push('📋 <b>Permit:</b> trenches 5 ft or deeper need shoring/benching by OSHA rules, permit or not — soil does not care about your schedule.');
+  L.push('🏛️ Final word is always your local building department — this list gets you asking the right questions before money is spent.');
+  $('pmOut').innerHTML=L.map(x=>`<span class="line">${x}</span>`).join('');
+}
+['bidJob','bidQty','bidCrew','bidWage','bidBurden','bidMarkup','bidMat'].forEach(id=>{ $(id).addEventListener('input',bidCalc); $(id).addEventListener('change',bidCalc); });
+$('bidUseBasket').addEventListener('click',()=>{ const t=(window.__basket||[]).reduce((s,i)=>s+(parseFloat(i.cost)||0),0); if(t>0){ $('bidMat').value=Math.round(t); bidCalc(); $('bidUseBasket').textContent='✓ Basket total loaded: $'+Math.round(t).toLocaleString(); } else { $('bidUseBasket').textContent='Basket is empty — add some jobs first'; } });
+['pkMat','pkQty'].forEach(id=>{ $(id).addEventListener('input',packCalc); $(id).addEventListener('change',packCalc); });
+['pmProj','pmRegion'].forEach(id=>{ $(id).addEventListener('input',permitCalc); $(id).addEventListener('change',permitCalc); });
+bidCalc(); packCalc(); permitCalc();
 /* ON THE 45 */
 function onthe45(){
   const L=num('oL'),W=num('oW'),pw=num('oPW'),pl=num('oPL'),box=num('oBox')||20;
@@ -2259,9 +2382,9 @@ function onthe45(){
 ['oL','oW','oPW','oPL','oBox'].forEach(id=>$(id).addEventListener('input',onthe45)); onthe45();
 
 /* SPANISH (beta) — navigation, titles, subtitles, main buttons */
-const ES_NAV={concrete:'🧱 Concreto',fence:'🚧 Cerca',landscaping:'🌱 Jardinería',framing:'🔨 Estructura',flooring:'📐 Pisos',finish:'🪟 Acabados',kitchenbath:'🛁 Cocina y Baño',barn:'🏚️ Granero',blueprint:'🗺️ Planos',roofshell:'🏠 Techo y Exterior',site:'🚜 Terreno y Terraza',mep:'⚡ Sistemas',budget:'💰 Presupuesto',quotecheck:'✅ Revisar Cotización',basket:'🧺 Lista del Proyecto'};
+const ES_NAV={concrete:'🧱 Concreto',fence:'🚧 Cerca',landscaping:'🌱 Jardinería',framing:'🔨 Estructura',flooring:'📐 Pisos',finish:'🪟 Acabados',kitchenbath:'🛁 Cocina y Baño',barn:'🏚️ Granero',blueprint:'🗺️ Planos',roofshell:'🏠 Techo y Exterior',site:'🚜 Terreno y Terraza',mep:'⚡ Sistemas',budget:'💰 Presupuesto',quotecheck:'✅ Revisar Cotización',basket:'🧺 Lista del Proyecto',bid:'💼 Cotizar y Pro'};
 const ES_TAG='Un app para cada oficio. Elige tu oficio — ve el trabajo, no solo el número. Gratis, sin registro, funciona sin señal una vez cargada — guárdala en tu pantalla de inicio para las zonas sin cobertura.';
-const ES_H2={'Concrete Slab':'Losa de Concreto','Concrete Wall / Footing':'Muro / Zapata de Concreto','Block Wall — CMU & Mortar':'Muro de Block — CMU y Mortero','Rebar — Slab Grid':'Varilla — Malla para Losa','Fence Run — Panels or Pickets':'Cerca — Paneles o Estacas','Mulch, Gravel & Topsoil':'Mantillo, Grava y Tierra','Sod':'Césped en Rollo','Paver Patio':'Patio de Adoquines','Stud Wall':'Muro de Montantes','Board Feet':'Pies Tabla','Stair Stringer & Step Layout':'Escalera — Zancas y Peldaños','Floor Framing — Joists & Subfloor':'Piso — Viguetas y Contrapiso','Flooring Layout':'Distribución de Piso','On The 45 — Diagonal Floor Planner ⭐':'On The 45 — Piso en Diagonal ⭐','Tile':'Azulejo','Trim — Baseboard & Casing':'Molduras — Zócalo y Marcos','Paint':'Pintura','Drywall':'Tablaroca','Kitchen Cabinets & Countertop':'Gabinetes y Encimera','Kitchen Backsplash':'Salpicadero de Cocina','Shower / Tub Surround Tile':'Azulejo de Ducha / Tina','Bathroom Floor & Vanity Top':'Piso de Baño y Tocador','Pole Barn Estimator':'Estimador de Granero','Roofing — Shingles':'Techo — Tejas','Rafter & Roof Framing':'Cabios y Estructura de Techo','Wall Sheathing & House Wrap':'Revestimiento y Membrana','Siding & Soffit':'Revestimiento Exterior y Sofito','Insulation — Walls & Attic':'Aislamiento — Muros y Ático','Metal Roofing — Panels':'Techo de Metal — Paneles','Gutters & Downspouts':'Canalones y Bajantes','Excavation & Earthwork':'Excavación y Tierra','Deck Builder':'Constructor de Terrazas','Driveway — Gravel, Concrete or Asphalt':'Entrada — Grava, Concreto o Asfalto','Electrical — Service Load Estimate':'Electricidad — Carga del Servicio','Plumbing — Fixture Units & Pipe Size':'Plomería — Unidades y Tubería','HVAC — Size Estimate':'Clima — Tamaño del Equipo','Septic — Tank & Field Size':'Séptico — Tanque y Campo','Whole-House Budget Estimator':'Presupuesto de Casa Completa','Quote Check — for Homeowners':'Revisar Cotización — para Propietarios','Project Basket — the Whole Job, One List':'Lista del Proyecto — Todo en Una Lista','Your Price Book — Dollar Totals':'Tus Precios — Totales en Dólares','Mid-Job: What Am I Short?':'A Mitad del Trabajo: ¿Qué Me Falta?','Blueprint Studio — Pole Building':'Estudio de Planos — Granero','Blueprint Studio — House':'Estudio de Planos — Casa','Blueprint Studio — Landscaping':'Estudio de Planos — Jardinería'};
+const ES_H2={'Concrete Slab':'Losa de Concreto','Concrete Wall / Footing':'Muro / Zapata de Concreto','Block Wall — CMU & Mortar':'Muro de Block — CMU y Mortero','Rebar — Slab Grid':'Varilla — Malla para Losa','Fence Run — Panels or Pickets':'Cerca — Paneles o Estacas','Mulch, Gravel & Topsoil':'Mantillo, Grava y Tierra','Sod':'Césped en Rollo','Paver Patio':'Patio de Adoquines','Stud Wall':'Muro de Montantes','Board Feet':'Pies Tabla','Stair Stringer & Step Layout':'Escalera — Zancas y Peldaños','Floor Framing — Joists & Subfloor':'Piso — Viguetas y Contrapiso','Flooring Layout':'Distribución de Piso','On The 45 — Diagonal Floor Planner ⭐':'On The 45 — Piso en Diagonal ⭐','Tile':'Azulejo','Trim — Baseboard & Casing':'Molduras — Zócalo y Marcos','Paint':'Pintura','Drywall':'Tablaroca','Kitchen Cabinets & Countertop':'Gabinetes y Encimera','Kitchen Backsplash':'Salpicadero de Cocina','Shower / Tub Surround Tile':'Azulejo de Ducha / Tina','Bathroom Floor & Vanity Top':'Piso de Baño y Tocador','Pole Barn Estimator':'Estimador de Granero','Roofing — Shingles':'Techo — Tejas','Rafter & Roof Framing':'Cabios y Estructura de Techo','Wall Sheathing & House Wrap':'Revestimiento y Membrana','Siding & Soffit':'Revestimiento Exterior y Sofito','Insulation — Walls & Attic':'Aislamiento — Muros y Ático','Metal Roofing — Panels':'Techo de Metal — Paneles','Gutters & Downspouts':'Canalones y Bajantes','Excavation & Earthwork':'Excavación y Tierra','Deck Builder':'Constructor de Terrazas','Driveway — Gravel, Concrete or Asphalt':'Entrada — Grava, Concreto o Asfalto','Electrical — Service Load Estimate':'Electricidad — Carga del Servicio','Plumbing — Fixture Units & Pipe Size':'Plomería — Unidades y Tubería','HVAC — Size Estimate':'Clima — Tamaño del Equipo','Septic — Tank & Field Size':'Séptico — Tanque y Campo','Whole-House Budget Estimator':'Presupuesto de Casa Completa','Quote Check — for Homeowners':'Revisar Cotización — para Propietarios','Project Basket — the Whole Job, One List':'Lista del Proyecto — Todo en Una Lista','Your Price Book — Dollar Totals':'Tus Precios — Totales en Dólares','Mid-Job: What Am I Short?':'A Mitad del Trabajo: ¿Qué Me Falta?','Blueprint Studio — Pole Building':'Estudio de Planos — Granero','Blueprint Studio — House':'Estudio de Planos — Casa','Blueprint Studio — Landscaping':'Estudio de Planos — Jardinería','Labor & Bid Calculator':'Calculadora de Mano de Obra y Cotización','Short-Load & Pack Helper':'Ayuda de Cargas y Paquetes','Permit, Frost & 811 Checklist':'Lista de Permisos, Helada y 811'};
 const ES_SUB={'Concrete Slab':'Bolsas o yardas — con la losa dibujada a escala.','Concrete Wall / Footing':'Un tramo recto — muro de cimentación, zapata o bordillo.','Block Wall — CMU & Mortar':'Cantidad de blocks, bolsas de mortero y relleno de celdas.','Rebar — Slab Grid':'Varillas en ambos sentidos, pies totales, piezas de 20 pies y peso.','Fence Run — Panels or Pickets':'Postes, paneles o estacas, rieles y concreto — dibujado a escala.','Mulch, Gravel & Topsoil':'Yardas para camas, caminos y relleno.','Sod':'Rollos o pies cuadrados de césped para el área.','Paver Patio':'Adoquines, base y arena para tu patio.','Stud Wall':'Montantes, placas y revestimiento para un muro.','Board Feet':'Pies tabla para madera en bruto.','Stair Stringer & Step Layout':'Contrahuellas, huellas y zancas — dibujado y verificado.','Floor Framing — Joists & Subfloor':'Viguetas con verificación de claro, viga central si hace falta, y hojas de contrapiso.','Flooring Layout':'Tablones dibujados fila por fila en tu cuarto.','On The 45 — Diagonal Floor Planner ⭐':'El insignia. Piso en diagonal a 45°, dibujado fila por fila — tablones, cajas y el desperdicio contado con honestidad.','Tile':'Azulejos, adhesivo y boquilla para pisos y duchas.','Trim — Baseboard & Casing':'Pies lineales y la mejor mezcla de piezas.','Paint':'Galones por cuarto, con las capas contadas.','Drywall':'Hojas, lodo y cinta para el cuarto.','Kitchen Cabinets & Countertop':'Pies lineales de gabinete y encimera.','Kitchen Backsplash':'Azulejo para el salpicadero.','Shower / Tub Surround Tile':'Azulejo para ducha o tina.','Bathroom Floor & Vanity Top':'Piso y encimera del baño.','Pole Barn Estimator':'Postes, correas, láminas y tornillos para el granero completo.','Roofing — Shingles':'Cuadrados, paquetes, membrana, barrera de hielo, cumbrera y borde — techo dibujado con su pendiente.','Rafter & Roof Framing':'Largo del cabio con cola, cantidad, cumbrera y viguetas — triángulo dibujado exacto.','Wall Sheathing & House Wrap':'Hojas para los muros exteriores, con gabletes, más rollos de membrana.','Siding & Soffit':'Cuadrados de revestimiento sin las aberturas, más sofito, fascia y canal J.','Insulation — Walls & Attic':'Rollos para los muros y bolsas sopladas para el ático.','Metal Roofing — Panels':'Paneles, largos, molduras y tornillos.','Gutters & Downspouts':'Pies de canalón, secciones, bajantes, codos y ganchos.','Excavation & Earthwork':'Volumen de excavación, yardas sueltas y viajes de camión.','Deck Builder':'Tablones dibujados fila por fila, viguetas, vigas, postes, concreto y barandal.','Driveway — Gravel, Concrete or Asphalt':'Toneladas o yardas para toda la entrada, dibujada a escala.','Electrical — Service Load Estimate':'Cálculo de carga nivel planificación: qué tamaño de panel pide la casa.','Plumbing — Fixture Units & Pipe Size':'Cuenta los muebles y obtén las unidades y tamaños de tubería.','HVAC — Size Estimate':'Tamaño aproximado de horno y aire por clima y aislamiento.','Septic — Tank & Field Size':'Galones del tanque y largo del campo por recámaras y suelo.','Whole-House Budget Estimator':'La casa completa, fase por fase, en dólares.','Quote Check — for Homeowners':'¿Tienes una cotización? Revisa las cantidades contra las matemáticas.','Project Basket — the Whole Job, One List':'Junta las listas de cada herramienta en una sola lista para el aserradero.','Your Price Book — Dollar Totals':'Pon TUS precios y la lista del proyecto suma los dólares sola.','Mid-Job: What Am I Short?':'La calculadora del segundo viaje: lo que falta, exacto.','Blueprint Studio — Pole Building':'Diseña el edificio completo: planta, elevaciones, techo y lista de materiales.','Blueprint Studio — House':'Diseña una casa completa: planta, 4 elevaciones, techo, sitio, cimentación y materiales.','Blueprint Studio — Landscaping':'El lote completo: casa, entrada, patio, camas y cerca en un plano, con materiales.'};
 const ES_BTN={'🧺 Add to Basket':'🧺 Añadir a la Lista','📋 Copy list to text':'📋 Copiar la Lista','📤 Share this verdict':'📤 Compartir el Resultado','📋 Copy the question':'📋 Copiar la Pregunta','📋 Copy the whole list':'📋 Copiar Toda la Lista','🖨️ Print the whole list':'🖨️ Imprimir Toda la Lista','Clear basket':'Vaciar la Lista','📋 GENERATE FULL BLUEPRINT PACKET':'📋 GENERAR EL PAQUETE DE PLANOS','📋 GENERATE HOUSE BLUEPRINT PACKET':'📋 GENERAR EL PAQUETE DE LA CASA','📋 GENERATE LANDSCAPING PACKET':'📋 GENERAR EL PAQUETE DE JARDINERÍA','🖨️ Print this blueprint':'🖨️ Imprimir este Plano'};
 function mmLang(){ try{ return localStorage.getItem('mm-lang')||'en'; }catch(e){ return 'en'; } }
