@@ -67,6 +67,13 @@
   .tool.collapse .toolbody{display:none;}
   .tool.collapse.open .toolbody{display:block;}
   .toolsToggle{display:block; margin:2px 0 6px; background:transparent; color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer;}
+
+  /* v17: trade picker bar */
+  #tradeToggle{display:flex; justify-content:space-between; align-items:center; width:100%; background:var(--card); color:var(--ink); border:1px solid var(--accent); border-radius:10px; padding:13px 14px; font-size:16px; font-weight:700; cursor:pointer; margin:14px 0 4px; position:sticky; top:0; z-index:6; -webkit-tap-highlight-color:transparent;}
+  #tradeToggle .ttArrow{color:var(--accent);}
+  nav#tabs{display:none;}
+  nav#tabs.open{display:flex; top:56px;}
+  @media print{ #tradeToggle{display:none !important;} }
 </style>
 </head>
 <body>
@@ -2534,6 +2541,21 @@ document.querySelectorAll('.trade').forEach(tr=>{
   });
   tr.insertBefore(b,tr.firstChild);
 });
+</script>
+<script>
+/* ============ Trade picker bar - folds the trade grid away (v17) ============ */
+(function(){
+  const nav=document.getElementById('tabs'); if(!nav) return;
+  const t=document.createElement('button'); t.id='tradeToggle'; t.type='button';
+  const lab=document.createElement('span'); const arr=document.createElement('span');
+  arr.className='ttArrow'; arr.textContent='\u25BE';
+  t.appendChild(lab); t.appendChild(arr);
+  function sync(){ const cur=nav.querySelector('button.active'); lab.textContent='Pick your trade: '+(cur?cur.textContent.trim():''); }
+  sync();
+  nav.parentNode.insertBefore(t,nav);
+  t.addEventListener('click',()=>{ const open=nav.classList.toggle('open'); arr.textContent=open?'\u25B4':'\u25BE'; });
+  nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ nav.classList.remove('open'); arr.textContent='\u25BE'; sync(); }));
+})();
 </script>
 <script data-goatcounter="https://mymastermind.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
