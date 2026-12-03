@@ -86,6 +86,10 @@
   /* v23: search clear button */
   #tsClear{display:none; position:absolute; right:8px; top:7px; width:34px; height:34px; border-radius:50%; background:var(--card); color:var(--accent); border:1px solid var(--accent); font-size:16px; font-weight:700; cursor:pointer; line-height:1; padding:0; z-index:21;}
   @media print{ #tsClear{display:none !important;} }
+  .installHint{position:relative; margin:12px 0 0; border:1.5px solid #c9a227; border-radius:12px; padding:12px 42px 12px 14px; font-size:14.5px; line-height:1.55;}
+  .ihX{position:absolute; top:8px; right:8px; width:28px; height:28px; border-radius:50%; border:1px solid #777; background:transparent; color:inherit; font-size:14px; line-height:1; cursor:pointer;}
+  .ihBtn{margin-top:8px; background:#c9a227; color:#14161a; font-weight:800; border:none; padding:10px 18px; border-radius:9px; font-size:15px; cursor:pointer;}
+  @media print{ #installHint{display:none !important;} }
   .tool{scroll-margin-top:64px;}
 
   /* v20: support block */
@@ -2691,6 +2695,37 @@ document.querySelectorAll('.trade').forEach(tr=>{
 })();
 </script>
 <script data-goatcounter="https://mymastermind.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* ============ v24: install hint (iOS instructions / Android prompt) ============ */
+(function(){
+  try{
+    var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+    if(standalone) return;
+    if(localStorage.getItem('mm-install-dismissed')==='1') return;
+    var ua=navigator.userAgent||'';
+    var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var deferred=null;
+    var card=document.createElement('div'); card.id='installHint'; card.className='installHint';
+    function dismiss(){ if(card.parentNode) card.parentNode.removeChild(card); try{localStorage.setItem('mm-install-dismissed','1');}catch(e){} }
+    function mount(html){
+      card.innerHTML=html+'<button type="button" class="ihX" aria-label="Dismiss">\u2715</button>';
+      card.querySelector('.ihX').addEventListener('click',dismiss);
+      var host=document.getElementById('toolSearch')||document.getElementById('tabs');
+      if(host&&host.parentNode) host.parentNode.insertBefore(card,host.nextSibling);
+    }
+    if(isIOS){
+      mount('<b>\uD83D\uDCF2 Put My Mastermind on your home screen:</b> tap the <b>Share</b> button (the square with the arrow), then <b>Add to Home Screen</b>. It opens full-screen and works offline \u2014 no app store needed.');
+    }else{
+      window.addEventListener('beforeinstallprompt',function(e){
+        e.preventDefault(); deferred=e;
+        mount('<b>\uD83D\uDCF2 Install My Mastermind:</b> put it on your home screen \u2014 opens full-screen and works offline.<br><button type="button" class="ihBtn">Install the app</button>');
+        var b=card.querySelector('.ihBtn');
+        if(b) b.addEventListener('click',function(){ if(!deferred) return; deferred.prompt(); if(deferred.userChoice) deferred.userChoice.then(function(){ dismiss(); }); });
+      });
+    }
+  }catch(e){}
+})();
+</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 </body>
 </html>
