@@ -2436,7 +2436,7 @@ function applyLang(lang){
     if(sub&&!sub.dataset.en) sub.dataset.en=sub.textContent.trim();
     h2.textContent= lang==='es'&&ES_H2[key]? ES_H2[key] : key;
     if(sub) sub.textContent= lang==='es'&&ES_SUB[key]? ES_SUB[key] : sub.dataset.en; });
-  document.querySelectorAll('button').forEach(b=>{ const t=b.textContent.trim(); if(!b.dataset.en) b.dataset.en=t;
+  document.querySelectorAll('button').forEach(b=>{ if(b.id==='tradeToggle'||b.classList.contains('tsHit')) return; const t=b.textContent.trim(); if(!b.dataset.en) b.dataset.en=t;
     b.textContent= lang==='es'&&ES_BTN[b.dataset.en]? ES_BTN[b.dataset.en] : b.dataset.en; });
   $('langToggle').textContent= lang==='es'? '🌎 English' : '🌎 Español (beta)';
 }
@@ -2564,10 +2564,10 @@ document.querySelectorAll('.trade').forEach(tr=>{
   const lab=document.createElement('span'); const arr=document.createElement('span');
   arr.className='ttArrow'; arr.textContent='\u25BE';
   t.appendChild(lab); t.appendChild(arr);
-  function sync(){ const cur=nav.querySelector('button.active'); lab.textContent='Pick your trade: '+(cur?cur.textContent.trim():''); }
+  function sync(){ if(!t.contains(lab)){ t.innerHTML=''; t.appendChild(lab); t.appendChild(arr); } const cur=nav.querySelector('button.active'); lab.textContent='Pick your trade: '+(cur?cur.textContent.trim():''); }
   sync();
   nav.parentNode.insertBefore(t,nav);
-  t.addEventListener('click',()=>{ const open=nav.classList.toggle('open'); arr.textContent=open?'\u25B4':'\u25BE'; });
+  t.addEventListener('click',()=>{ const open=nav.classList.toggle('open'); sync(); arr.textContent=open?'\u25B4':'\u25BE'; });
   nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ nav.classList.remove('open'); arr.textContent='\u25BE'; sync(); }));
 })();
 </script>
