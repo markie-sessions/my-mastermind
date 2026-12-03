@@ -95,6 +95,12 @@
   /* v20: support block */
   .supportBox{margin-top:14px; font-size:14.5px; line-height:1.55;}
   .tipBtn{display:inline-block; margin-top:10px; background:#00c853; color:#0c2417; font-weight:800; font-size:16px; padding:12px 22px; border-radius:10px; text-decoration:none; border:none; cursor:pointer; font-family:inherit;}
+
+  /* v26: all-tools scroll view */
+  @media screen{ body.showall .trade{display:block;} body.showall .tradeHead{display:block;} }
+  .tradeHead{display:none; font-size:19px; font-weight:700; color:var(--accent); margin:20px 0 2px;}
+  #allToolsBtn{border-color:var(--accent); color:var(--accent); font-weight:700;}
+  #allToolsBtn.active{background:var(--accent); color:#17181c;}
 </style>
 </head>
 <body>
@@ -2692,6 +2698,38 @@ document.querySelectorAll('.trade').forEach(tr=>{
     if(v==null||!isFinite(v)) return;
     el.value=Math.round(v*10000)/10000;
   },true);
+})();
+</script>
+<script>
+/* ============ All-tools view - clear the trade filter (v26) ============ */
+(function(){
+  const nav=document.getElementById('tabs'); if(!nav) return;
+  const all=document.createElement('button'); all.id='allToolsBtn'; all.type='button';
+  all.textContent='\uD83D\uDCCB All Tools';
+  nav.insertBefore(all, nav.firstChild);
+  document.querySelectorAll('.trade').forEach(tr=>{
+    const key=tr.id.replace('trade-','');
+    const btn=nav.querySelector('button[data-t="'+key+'"]');
+    const h=document.createElement('div'); h.className='tradeHead';
+    h.textContent=btn?btn.textContent.trim():'';
+    tr.insertBefore(h, tr.firstChild);
+  });
+  function setLabel(txt){
+    const t=document.getElementById('tradeToggle'); if(!t) return;
+    const lab=t.querySelector('span'); if(lab) lab.textContent=txt;
+    const arr=t.querySelector('.ttArrow'); if(arr) arr.textContent='\u25BE';
+  }
+  all.addEventListener('click',()=>{
+    document.body.classList.add('showall');
+    nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+    all.classList.add('active');
+    nav.classList.remove('open');
+    setLabel('Pick your trade: '+all.textContent.trim());
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  nav.querySelectorAll('button[data-t]').forEach(b=>b.addEventListener('click',()=>{
+    document.body.classList.remove('showall');
+  }));
 })();
 </script>
 <script data-goatcounter="https://mymastermind.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
