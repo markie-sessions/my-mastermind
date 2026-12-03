@@ -2616,6 +2616,50 @@ document.querySelectorAll('.trade').forEach(tr=>{
   document.addEventListener('click',e=>{ if(!wrap.contains(e.target)) close(); });
 })();
 </script>
+<script>
+/* ============ Tape-measure entry - fractions & feet/inches (v19) ============ */
+(function(){
+  function parseFrac(s){
+    s=s.trim().replace(/-/g,' ');
+    const parts=s.split(/\s+/);
+    if(parts.length===1){
+      const p=parts[0];
+      if(p.indexOf('/')>=0){ const ab=p.split('/'); if(ab.length!==2) return null;
+        const d=parseFloat(ab[1]); if(!d) return null; return parseFloat(ab[0])/d; }
+      const v=parseFloat(p); return isNaN(v)?null:v;
+    }
+    if(parts.length===2){
+      const whole=parseFloat(parts[0]); const ab=parts[1].split('/');
+      if(ab.length!==2||isNaN(whole)) return null;
+      const d=parseFloat(ab[1]); if(!d) return null;
+      return whole+parseFloat(ab[0])/d;
+    }
+    return null;
+  }
+  function parseMeasure(s, isFt){
+    s=s.trim().replace(/[\u2033"]/g,'').replace(/,/g,'');
+    if(!s) return null;
+    const m=s.match(/^(\d+(?:\.\d+)?)\s*'\s*(.*)$/);
+    if(m){ if(!isFt) return null; const f=parseFloat(m[1]); const rest=m[2].trim();
+      if(!rest) return f; const inch=parseFrac(rest); return inch==null?null:f+inch/12; }
+    return parseFrac(s);
+  }
+  document.querySelectorAll('.trade input[type="number"]').forEach(el=>{
+    el.type='text'; el.setAttribute('inputmode','decimal'); el.dataset.frac='1';
+  });
+  document.addEventListener('input',e=>{
+    const el=e.target;
+    if(!el||el.tagName!=='INPUT'||el.dataset.frac!=='1') return;
+    const raw=el.value;
+    if(raw.indexOf('/')<0&&raw.indexOf("'")<0) return;
+    const lab=el.closest('label');
+    const isFt=!!(lab&&/\(ft\)/.test(lab.textContent));
+    const v=parseMeasure(raw,isFt);
+    if(v==null||!isFinite(v)) return;
+    el.value=Math.round(v*10000)/10000;
+  },true);
+})();
+</script>
 <script data-goatcounter="https://mymastermind.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 </body>
