@@ -54,9 +54,19 @@
     body{background:#fff; padding:0;}
     header, nav, footer, .trade{display:none !important;}
     #trade-blueprint{display:block !important;}
-    #trade-blueprint .tool > *:not(#packet){display:none !important;}
+    #trade-blueprint .tool > h2, #trade-blueprint .tool > p.sub{display:none !important;}
+    #trade-blueprint .tool .toolbody{display:block !important;}
+    #trade-blueprint .tool .toolbody > *:not(#packet){display:none !important;}
     #packet{display:block !important; box-shadow:none;}
   }
+
+  /* v16: collapsible tools */
+  .tool.collapse>h2{cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;}
+  .tool.collapse>h2::after{content:'\25B8'; float:right; color:var(--accent); font-weight:700;}
+  .tool.collapse.open>h2::after{content:'\25BE';}
+  .tool.collapse .toolbody{display:none;}
+  .tool.collapse.open .toolbody{display:block;}
+  .toolsToggle{display:block; margin:2px 0 6px; background:transparent; color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer;}
 </style>
 </head>
 <body>
@@ -2500,7 +2510,32 @@ document.querySelectorAll('.tool').forEach(sec=>{
   qtyIn.addEventListener('input',judge); sel.addEventListener('change',judge);
 });
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
+<script>
+/* ============ Collapsible tools - tap a title to open (v16) ============ */
+document.querySelectorAll('.tool').forEach(sec=>{
+  const h2=sec.querySelector('h2'); if(!h2) return;
+  const body=document.createElement('div'); body.className='toolbody';
+  Array.prototype.slice.call(sec.children).forEach(ch=>{
+    if(ch!==h2 && !(ch.tagName==='P'&&ch.classList.contains('sub'))) body.appendChild(ch);
+  });
+  sec.appendChild(body);
+  sec.classList.add('collapse');
+  h2.addEventListener('click',()=>sec.classList.toggle('open'));
+});
+const firstTool=document.querySelector('.trade.active .tool.collapse');
+if(firstTool) firstTool.classList.add('open');
+document.querySelectorAll('.trade').forEach(tr=>{
+  const tools=tr.querySelectorAll('.tool.collapse'); if(tools.length<2) return;
+  const b=document.createElement('button'); b.className='toolsToggle'; b.textContent='\u25B8 Show all tools';
+  b.addEventListener('click',()=>{
+    const anyClosed=Array.prototype.some.call(tools,t=>!t.classList.contains('open'));
+    tools.forEach(t=>{ if(anyClosed) t.classList.add('open'); else t.classList.remove('open'); });
+    b.textContent=anyClosed?'\u25BE Hide all tools':'\u25B8 Show all tools';
+  });
+  tr.insertBefore(b,tr.firstChild);
+});
+</script>
 <script data-goatcounter="https://mymastermind.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 </body>
 </html>
