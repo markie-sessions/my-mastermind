@@ -2712,7 +2712,8 @@ document.querySelectorAll('.trade').forEach(tr=>{
     const btn=nav.querySelector('button[data-t="'+key+'"]');
     const h=document.createElement('div'); h.className='tradeHead';
     h.textContent=btn?btn.textContent.trim():'';
-    tr.insertBefore(h, tr.firstChild);
+    const tg=tr.querySelector('.toolsToggle');
+    if(tg) tg.after(h); else tr.insertBefore(h, tr.firstChild);
   });
   function setLabel(txt){
     const t=document.getElementById('tradeToggle'); if(!t) return;
