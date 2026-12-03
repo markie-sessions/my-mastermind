@@ -74,6 +74,16 @@
   nav#tabs{display:none;}
   nav#tabs.open{display:flex; top:56px;}
   @media print{ #tradeToggle{display:none !important;} }
+
+  /* v18: tool search */
+  #toolSearch{margin:12px 0 0; position:relative;}
+  #tsInput{width:100%; background:#121317; border:1px solid var(--line); color:var(--ink); border-radius:10px; padding:13px 14px; font-size:16px;}
+  #tsInput:focus{outline:2px solid var(--accent); border-color:transparent;}
+  #tsResults{display:none; position:absolute; left:0; right:0; top:calc(100% + 6px); background:var(--card); border:1px solid var(--accent); border-radius:10px; overflow:hidden; z-index:20;}
+  .tsHit{display:block; width:100%; text-align:left; background:transparent; color:var(--ink); border:none; border-bottom:1px solid var(--line); padding:12px 14px; font-size:15.5px; font-weight:600; cursor:pointer;}
+  .tsHit:last-child{border-bottom:none;}
+  .tsNone{padding:12px 14px; color:var(--muted); font-size:14.5px;}
+  .tool{scroll-margin-top:64px;}
 </style>
 </head>
 <body>
@@ -2555,6 +2565,55 @@ document.querySelectorAll('.trade').forEach(tr=>{
   nav.parentNode.insertBefore(t,nav);
   t.addEventListener('click',()=>{ const open=nav.classList.toggle('open'); arr.textContent=open?'\u25B4':'\u25BE'; });
   nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ nav.classList.remove('open'); arr.textContent='\u25BE'; sync(); }));
+})();
+</script>
+<script>
+/* ============ Tool search (v18) ============ */
+(function(){
+  const head=document.querySelector('header'); if(!head) return;
+  const wrap=document.createElement('div'); wrap.id='toolSearch';
+  const input=document.createElement('input'); input.id='tsInput'; input.type='text';
+  input.placeholder='\uD83D\uDD0D Search tools \u2014 fence, stairs, roof, septic\u2026';
+  input.setAttribute('autocomplete','off');
+  const box=document.createElement('div'); box.id='tsResults';
+  wrap.appendChild(input); wrap.appendChild(box);
+  head.parentNode.insertBefore(wrap, head.nextSibling);
+  const tools=[];
+  document.querySelectorAll('.tool').forEach(sec=>{
+    const h2=sec.querySelector('h2'); if(!h2) return;
+    const trade=sec.closest('.trade'); if(!trade) return;
+    const tname=trade.id.replace('trade-','');
+    const btn=document.querySelector('#tabs button[data-t="'+tname+'"]');
+    const sub=sec.querySelector('p.sub');
+    tools.push({sec:sec, title:h2.textContent.trim(), trade:tname,
+      hay:(h2.textContent+' '+(sub?sub.textContent:'')+' '+(btn?btn.textContent:'')).toLowerCase()});
+  });
+  function close(){ box.style.display='none'; box.innerHTML=''; }
+  input.addEventListener('input',()=>{
+    const q=input.value.trim().toLowerCase();
+    if(q.length<2){ close(); return; }
+    const hits=tools.filter(t=>t.hay.indexOf(q)>=0).slice(0,8);
+    box.innerHTML='';
+    if(!hits.length){
+      const d=document.createElement('div'); d.className='tsNone';
+      d.textContent='No tool matches that \u2014 try a trade word like roof, deck, or tile.';
+      box.appendChild(d); box.style.display='block'; return;
+    }
+    hits.forEach(t=>{
+      const d=document.createElement('button'); d.className='tsHit'; d.type='button';
+      d.textContent=t.title;
+      d.addEventListener('click',()=>{
+        const btn=document.querySelector('#tabs button[data-t="'+t.trade+'"]');
+        if(btn) btn.click();
+        t.sec.classList.add('open');
+        close(); input.value='';
+        setTimeout(()=>t.sec.scrollIntoView({behavior:'smooth',block:'start'}),80);
+      });
+      box.appendChild(d);
+    });
+    box.style.display='block';
+  });
+  document.addEventListener('click',e=>{ if(!wrap.contains(e.target)) close(); });
 })();
 </script>
 <script data-goatcounter="https://mymastermind.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
