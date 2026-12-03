@@ -77,12 +77,15 @@
 
   /* v18: tool search */
   #toolSearch{margin:12px 0 0; position:relative;}
-  #tsInput{width:100%; background:#121317; border:1px solid var(--line); color:var(--ink); border-radius:10px; padding:13px 14px; font-size:16px;}
+  #tsInput{width:100%; background:#121317; border:1px solid var(--line); color:var(--ink); border-radius:10px; padding:13px 46px 13px 14px; font-size:16px;}
   #tsInput:focus{outline:2px solid var(--accent); border-color:transparent;}
   #tsResults{display:none; position:absolute; left:0; right:0; top:calc(100% + 6px); background:var(--card); border:1px solid var(--accent); border-radius:10px; overflow:hidden; z-index:20;}
   .tsHit{display:block; width:100%; text-align:left; background:transparent; color:var(--ink); border:none; border-bottom:1px solid var(--line); padding:12px 14px; font-size:15.5px; font-weight:600; cursor:pointer;}
   .tsHit:last-child{border-bottom:none;}
   .tsNone{padding:12px 14px; color:var(--muted); font-size:14.5px;}
+  /* v23: search clear button */
+  #tsClear{display:none; position:absolute; right:8px; top:7px; width:34px; height:34px; border-radius:50%; background:var(--card); color:var(--accent); border:1px solid var(--accent); font-size:16px; font-weight:700; cursor:pointer; line-height:1; padding:0; z-index:21;}
+  @media print{ #tsClear{display:none !important;} }
   .tool{scroll-margin-top:64px;}
 
   /* v20: support block */
@@ -2618,6 +2621,29 @@ document.querySelectorAll('.trade').forEach(tr=>{
     box.style.display='block';
   });
   document.addEventListener('click',e=>{ if(!wrap.contains(e.target)) close(); });
+})();
+</script>
+<script>
+/* ============ Search clear + default refresh (v23) ============ */
+(function(){
+  const wrap=document.getElementById('toolSearch'); if(!wrap) return;
+  const input=document.getElementById('tsInput'); if(!input) return;
+  const box=document.getElementById('tsResults');
+  const clr=document.createElement('button'); clr.id='tsClear'; clr.type='button';
+  clr.textContent='\u2715'; clr.setAttribute('aria-label','Clear search');
+  wrap.appendChild(clr);
+  function syncVis(){ clr.style.display=input.value?'block':'none'; }
+  input.addEventListener('input',syncVis); syncVis();
+  clr.addEventListener('click',()=>{
+    input.value=''; syncVis();
+    if(box){ box.style.display='none'; box.innerHTML=''; }
+    document.querySelectorAll('.tool.collapse').forEach(s=>s.classList.remove('open'));
+    const firstBtn=document.querySelector('#tabs button[data-t]');
+    if(firstBtn) firstBtn.click();
+    const ft=document.querySelector('.trade.active .tool.collapse');
+    if(ft) ft.classList.add('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
 })();
 </script>
 <script>
